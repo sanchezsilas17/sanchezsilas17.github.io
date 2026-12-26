@@ -6,162 +6,227 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Daily Log" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#10211c" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#F3EEE4" />
+<meta name="color-scheme" content="light" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <title>CNA Daily Log</title>
 <style>
   :root {
-    --bg: #0e1714;
-    --bg-2: #16241f;
-    --card: #1c2e28;
-    --card-2: #243830;
-    --line: rgba(232, 220, 196, 0.12);
-    --ink: #f4efe4;
-    --muted: #b7c4bb;
-    --faint: #7f9086;
-    --teal: #3dbe9a;
-    --teal-dim: rgba(61, 190, 154, 0.16);
-    --amber: #e2a04a;
-    --amber-dim: rgba(226, 160, 74, 0.16);
-    --rose: #e36b6b;
-    --rose-dim: rgba(227, 107, 107, 0.16);
-    --blue: #7eb6d9;
-    --shadow: 0 10px 30px rgba(0,0,0,.28);
-    --radius: 18px;
+    --bg: #f3eee4;
+    --bg-2: #faf6ee;
+    --paper: #fffdf8;
+    --card: #fffdf8;
+    --card-2: #efe6d6;
+    --line: rgba(36, 48, 43, 0.10);
+    --line-strong: rgba(36, 48, 43, 0.16);
+    --ink: #24302b;
+    --muted: #5f675f;
+    --faint: #8a8478;
+    --olive: #2f4a40;
+    --olive-dim: rgba(47, 74, 64, 0.10);
+    --champagne: #b08948;
+    --champagne-dim: rgba(176, 137, 72, 0.14);
+    --amber: #9a6a28;
+    --amber-dim: rgba(154, 106, 40, 0.12);
+    --rose: #8e3b3b;
+    --rose-dim: rgba(142, 59, 59, 0.10);
+    --blue: #3d5d73;
+    --shadow: 0 12px 32px rgba(36, 48, 43, 0.08);
+    --radius: 20px;
     --safe-b: env(safe-area-inset-bottom, 0px);
     --safe-t: env(safe-area-inset-top, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", ui-serif, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
   body { min-height: 100dvh; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: calc(14px + var(--safe-t)) 16px calc(92px + var(--safe-b)); }
-  header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .brand { display: flex; flex-direction: column; gap: 2px; }
-  .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 11px; color: var(--teal); font-weight: 700; }
-  h1 { font-size: 28px; line-height: 1; margin: 0; font-weight: 750; letter-spacing: -0.03em; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .app {
+    max-width: 560px; margin: 0 auto; min-height: 100dvh;
+    padding: 0 calc(18px + var(--safe-r)) calc(104px + var(--safe-b)) calc(18px + var(--safe-l));
+  }
+  header.top {
+    position: sticky; top: 0; z-index: 12;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    margin: 0 calc(-18px - var(--safe-r)) 16px calc(-18px - var(--safe-l));
+    padding: calc(12px + var(--safe-t)) calc(18px + var(--safe-r)) 12px calc(18px + var(--safe-l));
+    background: rgba(243, 238, 228, 0.92);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--champagne); font-weight: 700; }
+  h1 { font-family: var(--serif); font-size: 30px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -0.03em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
   .icon-btn, .ghost {
-    background: var(--card); border: 1px solid var(--line); color: var(--ink);
-    border-radius: 14px; padding: 10px 12px; min-height: 44px;
+    background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
+    border-radius: 14px; padding: 10px 12px; min-height: 44px; min-width: 44px;
   }
   .ghost { background: transparent; }
   .patient-card {
-    background: linear-gradient(160deg, #234238, #173028 55%, #14241f);
-    border: 1px solid var(--line); border-radius: 22px; padding: 16px;
-    box-shadow: var(--shadow); margin-bottom: 14px;
+    background: linear-gradient(180deg, #fffdf8 0%, #f7f1e6 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 18px 18px 16px;
+    box-shadow: var(--shadow); margin-bottom: 16px;
   }
-  .row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-  .pname { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
-  .room { background: var(--teal-dim); color: var(--teal); border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: 13px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip { background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; font-size: 12px; color: var(--muted); }
-  .chip.warn { color: #ffd7a8; border-color: rgba(226,160,74,.4); background: var(--amber-dim); }
-  .flags { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-  .flag { background: var(--rose-dim); color: #ffd0d0; border-radius: 12px; padding: 8px 10px; font-size: 13px; }
-  .grid6 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0 6px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .pname { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .room {
+    background: var(--olive); color: #f7f1e6; border: 0; border-radius: 999px;
+    padding: 8px 12px; font-weight: 700; font-size: 13px; min-height: 44px;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { background: var(--olive-dim); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12px; color: var(--muted); }
+  .chip.warn { color: #7a4e16; border-color: rgba(176,137,72,.35); background: var(--champagne-dim); }
+  .flags { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .flag { background: var(--rose-dim); color: var(--rose); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .grid6 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 4px 0 8px; }
   .quick {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    min-height: 78px; padding: 10px 8px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    min-height: 86px; padding: 12px 10px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
   }
-  .quick b { font-size: 14px; }
+  .quick svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .quick b { font-size: 14px; font-weight: 700; }
   .quick span { color: var(--faint); font-size: 11px; }
-  .quick.vitals { box-shadow: inset 3px 0 0 var(--teal); }
-  .quick.meds { box-shadow: inset 3px 0 0 var(--amber); }
-  .quick.food { box-shadow: inset 3px 0 0 #d7c07a; }
-  .quick.urine { box-shadow: inset 3px 0 0 var(--blue); }
-  .quick.stool { box-shadow: inset 3px 0 0 #c98b62; }
-  .quick.move { box-shadow: inset 3px 0 0 #9d8adf; }
-  .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 8px; }
-  .section-title h2 { margin: 0; font-size: 16px; }
+  .quick.vitals { color: var(--olive); }
+  .quick.meds { color: var(--amber); }
+  .quick.food { color: #8a7040; }
+  .quick.urine { color: var(--blue); }
+  .quick.stool { color: #8a5a3c; }
+  .quick.move { color: #5b5278; }
+  .quick b, .quick span { color: inherit; }
+  .quick span { opacity: .72; }
+  .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 2px 10px; }
+  .section-title h2 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; }
   .section-title span { color: var(--faint); font-size: 12px; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .vboard { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .vtile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: left; min-height: 78px; }
+  .vtile { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px; text-align: left; min-height: 84px; }
   .vtile.wide { grid-column: 1 / -1; }
-  .vtile .k { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-  .vtile .v { font-size: 22px; font-weight: 750; margin-top: 4px; letter-spacing: -0.03em; }
-  .vtile .d { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .vtile.abn { border-color: rgba(227,107,107,.45); background: var(--rose-dim); }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-  .stat .k { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-  .stat .v { font-size: 20px; font-weight: 750; margin-top: 4px; }
-  .stat .d { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .vtile .k, .stat .k { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .10em; font-weight: 700; }
+  .vtile .v { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-top: 4px; letter-spacing: -0.03em; }
+  .vtile .d, .stat .d { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .vtile.abn { border-color: rgba(142,59,59,.35); background: var(--rose-dim); }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+  .stat .v { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-top: 4px; }
   .feed { display: flex; flex-direction: column; gap: 8px; }
   .entry {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
-    display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: start;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px 12px;
+    display: grid; grid-template-columns: 68px 1fr auto; gap: 8px; align-items: start;
+    width: 100%; text-align: left; min-height: 64px;
   }
-  .entry .when { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .entry .when { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; padding-top: 2px; }
   .entry .what { font-weight: 700; }
-  .entry .detail { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 4px 7px; }
-  .tag.vital { background: var(--teal-dim); color: var(--teal); }
+  .entry .detail { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.35; }
+  .tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 5px 8px; }
+  .tag.vital { background: var(--olive-dim); color: var(--olive); }
   .tag.med { background: var(--amber-dim); color: var(--amber); }
-  .tag.intake { background: rgba(215,192,122,.16); color: #e7d59a; }
-  .tag.urine { background: rgba(126,182,217,.16); color: var(--blue); }
-  .tag.stool { background: rgba(201,139,98,.18); color: #e2b08a; }
-  .tag.move { background: rgba(157,138,223,.18); color: #c7bcef; }
-  .tag.note { background: rgba(255,255,255,.06); color: var(--muted); }
-  .abn { color: #ffb4b4; font-weight: 700; }
+  .tag.intake { background: var(--champagne-dim); color: #8a7040; }
+  .tag.urine { background: rgba(61,93,115,.12); color: var(--blue); }
+  .tag.stool { background: rgba(138,90,60,.12); color: #8a5a3c; }
+  .tag.move { background: rgba(91,82,120,.12); color: #5b5278; }
+  .tag.note { background: rgba(36,48,43,.06); color: var(--muted); }
+  .abn { color: var(--rose); font-weight: 700; }
   nav.tabs {
-    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(520px, 100%);
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    padding: 8px 12px calc(10px + var(--safe-b));
-    background: rgba(14,23,20,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(560px, 100%);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    padding: 8px 10px calc(10px + var(--safe-b));
+    background: rgba(250, 246, 238, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
   }
-  nav.tabs button { background: transparent; border: 0; color: var(--faint); border-radius: 12px; min-height: 48px; }
-  nav.tabs button.on { background: var(--card-2); color: var(--ink); }
+  nav.tabs button {
+    background: transparent; border: 0; color: var(--faint); border-radius: 14px; min-height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 650;
+  }
+  nav.tabs button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  nav.tabs button.on { background: var(--olive); color: #f7f1e6; }
   .sheet {
-    position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; z-index: 20;
+    position: fixed; inset: 0; background: rgba(36, 48, 43, 0.38); display: none; z-index: 20;
     align-items: flex-end; justify-content: center;
   }
   .sheet.open { display: flex; }
   .panel {
-    width: min(520px, 100%); max-height: 92dvh; overflow: auto;
-    background: var(--bg-2); border-radius: 22px 22px 0 0; padding: 14px 16px calc(18px + var(--safe-b));
-    border: 1px solid var(--line);
+    width: min(560px, 100%); max-height: min(92dvh, calc(100dvh - var(--safe-t) - 8px)); overflow: auto;
+    background: var(--bg-2); border-radius: 24px 24px 0 0; padding: 10px 18px calc(20px + var(--safe-b));
+    border: 1px solid var(--line); box-shadow: var(--shadow);
   }
-  .panel h3 { margin: 4px 0 12px; font-size: 22px; }
-  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 6px; }
+  .handle { width: 42px; height: 5px; border-radius: 99px; background: rgba(36,48,43,.16); margin: 4px auto 10px; }
+  .panel h3 { margin: 4px 0 12px; font-family: var(--serif); font-size: 26px; font-weight: 600; }
+  .field { min-width: 0; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; font-weight: 650; }
   input, select, textarea {
-    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px; min-height: 46px; outline: none;
+    width: 100%; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 14px;
+    padding: 12px 14px; min-height: 48px; outline: none;
   }
-  textarea { min-height: 84px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shadow: 0 0 0 3px var(--olive-dim); }
+  textarea { min-height: 96px; resize: vertical; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .actions { display: flex; gap: 8px; margin-top: 14px; }
-  .primary { flex: 1; background: var(--teal); color: #08211a; border: 0; border-radius: 14px; min-height: 50px; font-weight: 800; }
-  .danger { background: var(--rose-dim); color: #ffd0d0; border: 0; border-radius: 14px; min-height: 50px; padding: 0 14px; }
+  .actions { display: flex; gap: 8px; margin-top: 16px; }
+  .primary { flex: 1; background: var(--olive); color: #f7f1e6; border: 0; border-radius: 16px; min-height: 52px; font-weight: 750; }
+  .danger { background: var(--rose-dim); color: var(--rose); border: 0; border-radius: 16px; min-height: 52px; padding: 0 16px; font-weight: 700; }
   .list-btn {
-    width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 12px; margin-bottom: 8px;
+    width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px; margin-bottom: 8px; min-height: 56px;
   }
-  .empty { color: var(--faint); padding: 18px 8px; text-align: center; }
-  .note-box { background: var(--amber-dim); color: #ffe6c2; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
-  .report { white-space: pre-wrap; background: var(--bg); border-radius: 14px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.45; }
+  .empty { color: var(--faint); padding: 22px 8px; text-align: center; }
+  .note-box { background: var(--champagne-dim); color: #6d5224; border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 8px; line-height: 1.4; }
+  .report { white-space: pre-wrap; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; }
   .hide { display: none !important; }
-  .tiny { font-size: 12px; color: var(--faint); margin-top: 10px; }
-  .install { display: none; background: var(--amber-dim); color: #ffe6c2; border-radius: 14px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  .tiny { font-size: 12px; color: var(--faint); margin-top: 10px; line-height: 1.45; }
+  .install { display: none; background: var(--champagne-dim); color: #6d5224; border-radius: 16px; padding: 12px; font-size: 13px; margin: 12px 0; line-height: 1.4; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
+  .filters button {
+    flex: 0 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+    min-height: 40px; padding: 0 12px; color: var(--muted); font-size: 13px; font-weight: 650;
+  }
+  .filters button.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
+  .search { margin: 4px 0 12px; }
+  .checkline { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 44px; color: var(--ink); font-size: 15px; }
+  .checkline input { width: 22px; min-height: 22px; }
+  @media (min-width: 800px) {
+    .app { max-width: 880px; padding-left: 28px; padding-right: 28px; }
+    header.top { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+    nav.tabs, .panel { width: min(880px, 100%); }
+    .grid6 { grid-template-columns: repeat(6, 1fr); }
+    .vboard { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    .vtile.wide { grid-column: span 1; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    h1 { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: white; }
+    nav.tabs, header.top, .actions, .install { display: none !important; }
+    .app { padding: 0; max-width: none; }
+    .report { border: 0; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="install" id="installHint">Open this page in Safari, tap Share, then Add to Home Screen. A file from Files cannot be added.</div>
   <header class="top">
     <div class="brand">
       <div class="eyebrow">Shift charting</div>
       <h1>Daily Log</h1>
       <div class="sub" id="clock"></div>
-    <div class="sub" id="planLine"></div>
+      <div class="sub" id="planLine"></div>
     </div>
-    <button class="icon-btn" id="langBtn">ES</button>
-    <button class="icon-btn" id="addPatientBtn">+ Patient</button>
+    <div class="header-actions">
+      <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
+      <button class="icon-btn" id="addPatientBtn">+ Patient</button>
+    </div>
   </header>
+  <div class="install" id="installHint">Open this page in Safari, tap Share, then Add to Home Screen. A file from Files cannot be added.</div>
 
   <section id="view-log"></section>
   <section id="view-timeline" class="hide"></section>
@@ -170,10 +235,10 @@
 </div>
 
 <nav class="tabs">
-  <button data-view="log" class="on">Log</button>
-  <button data-view="timeline">Timeline</button>
-  <button data-view="report">Report</button>
-  <button data-view="more">More</button>
+  <button data-view="log" class="on"></button>
+  <button data-view="timeline"></button>
+  <button data-view="report"></button>
+  <button data-view="more"></button>
 </nav>
 
 <div class="sheet" id="sheet">
@@ -191,14 +256,19 @@ const I18N = {
     vitals: "Vitals", vitalsSub: "BP and all", meds: "Meds", medsSub: "Given / held", intake: "Intake", intakeSub: "Meal + mL",
     urine: "Urine", urineSub: "Void / Foley", stool: "Stool", stoolSub: "BM log", move: "Movement", moveSub: "Turns / walk",
     note: "+ Shift note", bp: "Blood pressure", pulse: "Pulse", temp: "Temp", resp: "Respirations", oxygen: "Oxygen", pain: "Pain", glucose: "Blood glucose",
-    tap: "Tap a box to chart", today: "Today", latest: "Latest", deleteHint: "tap an entry to delete",
+    tap: "Tap a box to chart", today: "Today", latest: "Latest", editHint: "tap an entry to edit",
     dietMissing: "Diet not set", noRoom: "No room", allergies: "Allergies", reportNurse: "report to nurse", critical: "BP in critical range — notify nurse now",
     trialEnded: "Trial ended", ready: "Daily Log is ready for your shift", payblurb: "$49 a year or $6.99 a month. Pay Erica, then enter the code she texts you. The code expires in 5 minutes. Charts stay on this phone.",
     seePrice: "See price and pay", haveCode: "I have a code", empty: "Add a patient to start a shift log.", nothing: "Nothing logged today. Use the buttons above.",
     patients: "Patients", backup: "Backup", export: "Export backup", import: "Import", erase: "Erase all data on this device", plan: "Plan", enterCode: "Enter unlock code", pricePage: "Nurse price page", privacy: "Privacy and disclaimer",
     newPatient: "New patient", editPatient: "Edit patient", name: "Name", room: "Room / bed", dob: "Date of birth", diet: "Diet / fluid orders", codeStatus: "Code status", precautions: "Precautions", careNotes: "Care notes", save: "Save", cancel: "Cancel",
     photo: "Take picture of vitals", photoHelp: "Take the picture. It reads the numbers and saves them in the right boxes.",
-    unlock: "Unlock code", codeExpires: "The code expires in 5 minutes.", codeFrom: "Code from Erica", badCode: "That code is not valid.", paid: "Paid plan", trialLeft: "days left in trial"
+    unlock: "Unlock code", codeExpires: "The code expires in 5 minutes.", codeFrom: "Code from Erica", badCode: "That code is not valid.", paid: "Paid plan", trialLeft: "days left in trial",
+    delete: "Delete", close: "Close", search: "Search entries", all: "All", copyReport: "Copy report", shareReport: "Share report", printReport: "Print",
+    copied: "Copied", endOfShift: "End of shift", noHistory: "No history yet.", confirmDelete: "Delete this entry?", confirmDeletePatient: "Delete this patient and their log entries on this device?",
+    hour24: "24-hour time", lastVitals: "Last vitals", notCharted: "Not charted", noMeal: "No meal logged", entries: "entries", noBm: "No BM logged", lastBm: "Last BM",
+    saveVitals: "Save vitals", saveMed: "Save med", saveIntake: "Save intake", saveUrine: "Save urine", saveStool: "Save stool", saveMove: "Save movement", saveNote: "Save note",
+    medicationLog: "Medication log", foodFluids: "Food & fluids", shiftNote: "Shift note", addPatientBtn: "Add patient", tapEdit: "tap to edit"
   },
   es: {
     charting: "Registro del turno", addPatient: "+ Paciente", log: "Registro", timeline: "Historial", report: "Reporte", more: "Más",
@@ -206,19 +276,37 @@ const I18N = {
     vitals: "Signos vitales", vitalsSub: "PA y todo", meds: "Medicamentos", medsSub: "Dado / retenido", intake: "Ingesta", intakeSub: "Comida + mL",
     urine: "Orina", urineSub: "Micción / sonda", stool: "Heces", stoolSub: "Evacuación", move: "Movimiento", moveSub: "Cambios / marcha",
     note: "+ Nota del turno", bp: "Presión arterial", pulse: "Pulso", temp: "Temperatura", resp: "Respiraciones", oxygen: "Oxígeno", pain: "Dolor", glucose: "Glucosa",
-    tap: "Toque una casilla para anotar", today: "Hoy", latest: "Reciente", deleteHint: "toque para borrar",
+    tap: "Toque una casilla para anotar", today: "Hoy", latest: "Reciente", editHint: "toque para editar",
     dietMissing: "Dieta no indicada", noRoom: "Sin cuarto", allergies: "Alergias", reportNurse: "avise a la enfermera", critical: "PA en rango crítico — avise ahora",
     trialEnded: "Prueba terminada", ready: "Daily Log está listo para su turno", payblurb: "$49 al año o $6.99 al mes. Pague a Erica y escriba el código que le manda. El código expira en 5 minutos. Las notas se quedan en este teléfono.",
     seePrice: "Ver precio y pagar", haveCode: "Ya tengo código", empty: "Agregue un paciente para empezar.", nothing: "Nada anotado hoy. Use los botones de arriba.",
     patients: "Pacientes", backup: "Respaldo", export: "Exportar respaldo", import: "Importar", erase: "Borrar todos los datos de este teléfono", plan: "Plan", enterCode: "Escribir código", pricePage: "Página de precio", privacy: "Privacidad y aviso",
     newPatient: "Paciente nuevo", editPatient: "Editar paciente", name: "Nombre", room: "Cuarto / cama", dob: "Fecha de nacimiento", diet: "Dieta / líquidos", codeStatus: "Código", precautions: "Precauciones", careNotes: "Notas de cuidado", save: "Guardar", cancel: "Cancelar",
     photo: "Tomar foto de los signos", photoHelp: "Tome la foto. Lee los números y los guarda en el lugar correcto.",
-    unlock: "Código", codeExpires: "El código expira en 5 minutos.", codeFrom: "Código de Erica", badCode: "Ese código no es válido.", paid: "Plan pagado", trialLeft: "días de prueba"
+    unlock: "Código", codeExpires: "El código expira en 5 minutos.", codeFrom: "Código de Erica", badCode: "Ese código no es válido.", paid: "Plan pagado", trialLeft: "días de prueba",
+    delete: "Borrar", close: "Cerrar", search: "Buscar notas", all: "Todo", copyReport: "Copiar reporte", shareReport: "Compartir reporte", printReport: "Imprimir",
+    copied: "Copiado", endOfShift: "Fin del turno", noHistory: "Aún no hay historial.", confirmDelete: "¿Borrar esta nota?", confirmDeletePatient: "¿Borrar este paciente y sus notas en este teléfono?",
+    hour24: "Hora de 24 horas", lastVitals: "Últimos signos", notCharted: "Sin anotar", noMeal: "Sin comida anotada", entries: "notas", noBm: "Sin evacuación", lastBm: "Última evacuación",
+    saveVitals: "Guardar signos", saveMed: "Guardar medicamento", saveIntake: "Guardar ingesta", saveUrine: "Guardar orina", saveStool: "Guardar heces", saveMove: "Guardar movimiento", saveNote: "Guardar nota",
+    medicationLog: "Medicamentos", foodFluids: "Comida y líquidos", shiftNote: "Nota del turno", addPatientBtn: "Agregar paciente", tapEdit: "toque para editar"
   }
+};
+const ICONS = {
+  vitals: '<svg viewBox="0 0 24 24"><path d="M4 13h3l2-6 3 12 2-6h6"/></svg>',
+  meds: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M7 12h10"/></svg>',
+  food: '<svg viewBox="0 0 24 24"><path d="M5 4v8a3 3 0 0 0 6 0V4"/><path d="M8 12v8"/><path d="M16 4c2 2 2 6 0 8v8"/></svg>',
+  urine: '<svg viewBox="0 0 24 24"><path d="M12 3c4 6 6 9 6 12a6 6 0 1 1-12 0c0-3 2-6 6-12z"/></svg>',
+  stool: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M9 12h6"/></svg>',
+  move: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M8 21l2-7 2 2 2-2 2 7"/><path d="M7 11h10"/></svg>',
+  log: '<svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg>',
+  timeline: '<svg viewBox="0 0 24 24"><path d="M12 5v14"/><circle cx="12" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="16" r="1.6"/></svg>',
+  report: '<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>'
 };
 function tr(key) { return (I18N[state.lang] || I18N.en)[key] || I18N.en[key] || key; }
 const nowISO = () => new Date().toISOString();
 const uid = () => Math.random().toString(36).slice(2, 10);
+let timelineFilter = { q: "", type: "all" };
 
 const defaultState = () => ({
   patients: [{
@@ -282,7 +370,7 @@ function paywallHtml() {
     <div class="eyebrow">${tr("trialEnded")}</div>
     <div class="pname">${tr("ready")}</div>
     <p class="sub">${tr("payblurb")}</p>
-    <a class="primary" href="nurses.html" style="display:block;text-align:center;text-decoration:none;line-height:50px;margin-top:12px">${tr("seePrice")}</a>
+    <a class="primary" href="nurses.html" style="display:block;text-align:center;text-decoration:none;line-height:52px;margin-top:12px">${tr("seePrice")}</a>
     <button class="ghost" id="enterCode" style="width:100%;margin-top:8px">${tr("haveCode")}</button>
   </article>`;
 }
@@ -321,18 +409,19 @@ function vitalFlags(v) {
 function num(v) { if (v === "" || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 
 function openSheet(html) {
-  document.getElementById("panel").innerHTML = html;
+  document.getElementById("panel").innerHTML = `<div class="handle" aria-hidden="true"></div>` + html;
   document.getElementById("sheet").classList.add("open");
 }
 function closeSheet() { document.getElementById("sheet").classList.remove("open"); }
 document.getElementById("sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
 
-function field(label, html) { return `<label>${label}</label>${html}`; }
+function field(label, html) { return `<div class="field"><label>${label}</label>${html}</div>`; }
 function input(name, val = "", opts = {}) {
   const type = opts.type || "text";
   const ph = opts.placeholder ? ` placeholder="${opts.placeholder}"` : "";
   const step = opts.step ? ` step="${opts.step}"` : "";
-  return `<input name="${name}" type="${type}" value="${esc(val)}"${ph}${step} />`;
+  const mode = type === "number" ? ` inputmode="${opts.step ? "decimal" : "numeric"}"` : "";
+  return `<input name="${name}" type="${type}" value="${esc(val)}"${ph}${step}${mode} />`;
 }
 function select(name, options, val = "") {
   return `<select name="${name}">${options.map(o => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
@@ -345,34 +434,57 @@ function formData(form) {
   return data;
 }
 
-function addEntry(type, data) {
-  state.entries.unshift({ id: uid(), patientId: active().id, type, at: data.at || nowISO(), data });
+function persistEntry(type, data, entry) {
+  if (entry) {
+    entry.type = type;
+    entry.at = data.at || entry.at;
+    entry.data = data;
+  } else {
+    state.entries.unshift({ id: uid(), patientId: active().id, type, at: data.at || nowISO(), data });
+  }
   save();
   closeSheet();
   render();
 }
 
+function sheetButtons(saveLabel, entry) {
+  return `<div class="actions">
+      ${entry ? `<button type="button" class="danger" id="delEntry">${tr("delete")}</button>` : ""}
+      <button class="primary" type="submit">${saveLabel}</button>
+    </div>
+    <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("cancel")}</button>`;
+}
+function bindSheetChrome(entry) {
+  document.getElementById("cancel").onclick = closeSheet;
+  const del = document.getElementById("delEntry");
+  if (del && entry) del.onclick = () => {
+    if (!confirm(tr("confirmDelete"))) return;
+    state.entries = state.entries.filter(x => x.id !== entry.id);
+    save(); closeSheet(); render();
+  };
+}
+
 function patientForm(p = {}) {
   openSheet(`
-    <h3>${p.id ? "Edit patient" : "New patient"}</h3>
+    <h3>${p.id ? tr("editPatient") : tr("newPatient")}</h3>
     <form id="pf">
-      ${field("Name", input("name", p.name || "", {placeholder:"Last, First"}))}
+      ${field(tr("name"), input("name", p.name || "", {placeholder:"Last, First"}))}
       <div class="split">
-        ${field("Room / bed", input("room", p.room || ""))}
-        ${field("Date of birth", input("dob", p.dob || "", {type:"date"}))}
+        ${field(tr("room"), input("room", p.room || ""))}
+        ${field(tr("dob"), input("dob", p.dob || "", {type:"date"}))}
       </div>
-      ${field("Allergies", input("allergies", p.allergies || "", {placeholder:"NKDA or list"}))}
-      ${field("Diet / fluid orders", input("diet", p.diet || "", {placeholder:"Regular, nectar thick, fluid restriction"}))}
+      ${field(tr("allergies"), input("allergies", p.allergies || "", {placeholder:"NKDA or list"}))}
+      ${field(tr("diet"), input("diet", p.diet || "", {placeholder:"Regular, nectar thick, fluid restriction"}))}
       <div class="split">
-        ${field("Code status", input("code", p.code || ""))}
-        ${field("Precautions", input("precautions", p.precautions || "", {placeholder:"Fall, aspiration, contact"}))}
+        ${field(tr("codeStatus"), input("code", p.code || ""))}
+        ${field(tr("precautions"), input("precautions", p.precautions || "", {placeholder:"Fall, aspiration, contact"}))}
       </div>
-      ${field("Care notes", `<textarea name="notes">${esc(p.notes || "")}</textarea>`)}
+      ${field(tr("careNotes"), `<textarea name="notes">${esc(p.notes || "")}</textarea>`)}
       <div class="actions">
-        ${p.id && p.id !== "keep" ? `<button type="button" class="danger" id="delP">Delete</button>` : ""}
-        <button class="primary" type="submit">Save</button>
+        ${p.id && p.id !== "keep" ? `<button type="button" class="danger" id="delP">${tr("delete")}</button>` : ""}
+        <button class="primary" type="submit">${tr("save")}</button>
       </div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("cancel")}</button>
     </form>`);
   document.getElementById("cancel").onclick = closeSheet;
   document.getElementById("pf").onsubmit = (e) => {
@@ -390,7 +502,7 @@ function patientForm(p = {}) {
   };
   const del = document.getElementById("delP");
   if (del) del.onclick = () => {
-    if (!confirm("Delete this patient and their log entries on this device?")) return;
+    if (!confirm(tr("confirmDeletePatient"))) return;
     state.entries = state.entries.filter(e => e.patientId !== p.id);
     state.patients = state.patients.filter(x => x.id !== p.id);
     state.activeId = state.patients[0]?.id || "";
@@ -399,10 +511,12 @@ function patientForm(p = {}) {
   };
 }
 
-function timeField(label = "Time") {
-  const d = new Date();
-  const local = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  return field(label, input("whenLocal", local, {type:"datetime-local"}));
+function toLocalInput(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+}
+function timeField(label = "Time", iso) {
+  return field(label, input("whenLocal", toLocalInput(iso), {type:"datetime-local"}));
 }
 function whenFrom(data) {
   if (!data.whenLocal) return nowISO();
@@ -410,50 +524,52 @@ function whenFrom(data) {
   return Number.isNaN(d.getTime()) ? nowISO() : d.toISOString();
 }
 
-function vitalForm() {
+function vitalForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
     <h3>${tr("vitals")}</h3>
-    <p class="note-box">${tr("photoHelp")}</p>
+    ${entry ? "" : `<p class="note-box">${tr("photoHelp")}</p>
     <button type="button" class="primary" id="snapBtn" style="width:100%;margin-bottom:8px">${tr("photo")}</button>
     <input id="snap" type="file" accept="image/*" capture="environment" class="hide" />
     <img id="snapPreview" alt="" style="display:none;width:100%;border-radius:14px;margin-bottom:8px;max-height:180px;object-fit:cover" />
-    <p id="snapStatus" class="tiny"></p>
+    <p id="snapStatus" class="tiny"></p>`}
     <form id="vf">
-      ${timeField()}
+      ${timeField("Time", entry?.at)}
       <div class="split">
-        ${field("Blood pressure systolic", input("sys", "", {type:"number", placeholder:"120"}))}
-        ${field("Blood pressure diastolic", input("dia", "", {type:"number", placeholder:"80"}))}
+        ${field("Blood pressure systolic", input("sys", d.sys || "", {type:"number", placeholder:"120"}))}
+        ${field("Blood pressure diastolic", input("dia", d.dia || "", {type:"number", placeholder:"80"}))}
       </div>
       <div class="split">
-        ${field("BP position", select("bpPos", ["Sitting","Lying","Standing","Orthostatic"]))}
-        ${field("Pulse", input("pulse", "", {type:"number", placeholder:"72"}))}
+        ${field("BP position", select("bpPos", ["Sitting","Lying","Standing","Orthostatic"], d.bpPos || "Sitting"))}
+        ${field("Pulse", input("pulse", d.pulse || "", {type:"number", placeholder:"72"}))}
       </div>
       <div class="split3">
-        ${field("Temp °F", input("temp", "", {type:"number", step:"0.1", placeholder:"98.6"}))}
-        ${field("Method", select("tempMethod", ["Oral","Tympanic","Axillary","Temporal","Rectal"]))}
-        ${field("Resp", input("resp", "", {type:"number", placeholder:"16"}))}
+        ${field("Temp °F", input("temp", d.temp || "", {type:"number", step:"0.1", placeholder:"98.6"}))}
+        ${field("Method", select("tempMethod", ["Oral","Tympanic","Axillary","Temporal","Rectal"], d.tempMethod || "Oral"))}
+        ${field("Resp", input("resp", d.resp || "", {type:"number", placeholder:"16"}))}
       </div>
       <div class="split">
-        ${field("Oxygen SpO2 %", input("o2", "", {type:"number", placeholder:"97"}))}
-        ${field("O2 source", input("o2src", "", {placeholder:"Room air / 2L NC"}))}
+        ${field("Oxygen SpO2 %", input("o2", d.o2 || "", {type:"number", placeholder:"97"}))}
+        ${field("O2 source", input("o2src", d.o2src || "", {placeholder:"Room air / 2L NC"}))}
       </div>
       <div class="split3">
-        ${field("Pain 0–10", input("pain", "", {type:"number", placeholder:"0"}))}
-        ${field("Blood glucose", input("glucose", "", {type:"number", placeholder:"110"}))}
-        ${field("Weight lb", input("weight", "", {type:"number", step:"0.1", placeholder:"optional"}))}
+        ${field("Pain 0–10", input("pain", d.pain || "", {type:"number", placeholder:"0"}))}
+        ${field("Blood glucose", input("glucose", d.glucose || "", {type:"number", placeholder:"110"}))}
+        ${field("Weight lb", input("weight", d.weight || "", {type:"number", step:"0.1", placeholder:"optional"}))}
       </div>
-      ${field("Note", input("note", "", {placeholder:"Refused, irregular pulse, dizziness on standing"}))}
-      <div class="actions"><button class="primary" type="submit">Save vitals</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Note", input("note", d.note || "", {placeholder:"Refused, irregular pulse, dizziness on standing"}))}
+      ${sheetButtons(tr("saveVitals"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
-  document.getElementById("snapBtn").onclick = () => document.getElementById("snap").click();
-  document.getElementById("snap").onchange = (e) => readVitalPhoto(e.target.files[0]);
+  bindSheetChrome(entry);
+  if (!entry) {
+    document.getElementById("snapBtn").onclick = () => document.getElementById("snap").click();
+    document.getElementById("snap").onchange = (e) => readVitalPhoto(e.target.files[0]);
+  }
   document.getElementById("vf").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     data.at = whenFrom(data);
-    addEntry("vital", data);
+    persistEntry("vital", data, entry);
   };
 }
 
@@ -589,155 +705,155 @@ async function readVitalPhoto(file) {
   }
 }
 
-function medForm() {
+function medForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Medication log</h3>
+    <h3>${tr("medicationLog")}</h3>
     <p class="note-box">Log only what your role allows. In many facilities CNAs do not administer meds unless certified as a med aide. This is a personal tracker, not the official MAR.</p>
     <form id="mf">
-      ${timeField()}
-      ${field("Medication", input("name", "", {placeholder:"Name"}))}
+      ${timeField("Time", entry?.at)}
+      ${field("Medication", input("name", d.name || "", {placeholder:"Name"}))}
       <div class="split">
-        ${field("Dose", input("dose", "", {placeholder:"500 mg"}))}
-        ${field("Route", select("route", ["PO","SL","Topical","Eye","Ear","Inhaler","SQ","IM","Other"]))}
+        ${field("Dose", input("dose", d.dose || "", {placeholder:"500 mg"}))}
+        ${field("Route", select("route", ["PO","SL","Topical","Eye","Ear","Inhaler","SQ","IM","Other"], d.route || "PO"))}
       </div>
-      ${field("Status", select("status", ["Given","Assisted","Observed","Held","Refused","Not available"]))}
-      ${field("Note", input("note", "", {placeholder:"Right patient, reason held, refusal"}))}
-      <div class="actions"><button class="primary" type="submit">Save med</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Status", select("status", ["Given","Assisted","Observed","Held","Refused","Not available"], d.status || "Given"))}
+      ${field("Note", input("note", d.note || "", {placeholder:"Right patient, reason held, refusal"}))}
+      ${sheetButtons(tr("saveMed"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("mf").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     if (!data.name) return;
     data.at = whenFrom(data);
-    addEntry("med", data);
+    persistEntry("med", data, entry);
   };
 }
 
-function foodForm() {
+function foodForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Food & fluids</h3>
+    <h3>${tr("foodFluids")}</h3>
     <form id="ff">
-      ${timeField()}
+      ${timeField("Time", entry?.at)}
       <div class="split">
-        ${field("Meal", select("meal", ["Breakfast","Lunch","Dinner","Snack","HS snack","Supplement"]))}
-        ${field("% eaten", select("pct", ["100","75","50","25","0","Refused","NPO"]))}
+        ${field("Meal", select("meal", ["Breakfast","Lunch","Dinner","Snack","HS snack","Supplement"], d.meal || "Breakfast"))}
+        ${field("% eaten", select("pct", ["100","75","50","25","0","Refused","NPO"], d.pct || "100"))}
       </div>
       <div class="split">
-        ${field("Fluid mL", input("ml", "", {type:"number", placeholder:"240"}))}
-        ${field("Fluid type", input("fluid", "", {placeholder:"Water, juice, broth"}))}
+        ${field("Fluid mL", input("ml", d.ml || "", {type:"number", placeholder:"240"}))}
+        ${field("Fluid type", input("fluid", d.fluid || "", {placeholder:"Water, juice, broth"}))}
       </div>
-      ${field("Assist", select("assist", ["Independent","Setup","Supervision","Partial assist","Total assist","Tube feeding observed"]))}
-      ${field("Note", input("note", "", {placeholder:"Coughing with thin liquids, pocketing food"}))}
-      <div class="actions"><button class="primary" type="submit">Save intake</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Assist", select("assist", ["Independent","Setup","Supervision","Partial assist","Total assist","Tube feeding observed"], d.assist || "Independent"))}
+      ${field("Note", input("note", d.note || "", {placeholder:"Coughing with thin liquids, pocketing food"}))}
+      ${sheetButtons(tr("saveIntake"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("ff").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     data.at = whenFrom(data);
-    addEntry("intake", data);
+    persistEntry("intake", data, entry);
   };
 }
 
-function urineForm() {
+function urineForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Urine</h3>
+    <h3>${tr("urine")}</h3>
     <form id="uf">
-      ${timeField()}
+      ${timeField("Time", entry?.at)}
       <div class="split">
-        ${field("Amount mL", input("ml", "", {type:"number", placeholder:"300 or leave blank"}))}
-        ${field("Count", select("count", ["1 void","Incontinent x1","Measured","Unable to measure"]))}
+        ${field("Amount mL", input("ml", d.ml || "", {type:"number", placeholder:"300 or leave blank"}))}
+        ${field("Count", select("count", ["1 void","Incontinent x1","Measured","Unable to measure"], d.count || "1 void"))}
       </div>
-      ${field("Method", select("method", ["Toilet","Urinal","Commode","Brief","Foley","Condom cath","Hat / specimen","Ostomy"]))}
+      ${field("Method", select("method", ["Toilet","Urinal","Commode","Brief","Foley","Condom cath","Hat / specimen","Ostomy"], d.method || "Toilet"))}
       <div class="split">
-        ${field("Continent", select("continent", ["Continent","Incontinent","Catheter"]))}
-        ${field("Color", select("color", ["Yellow","Amber","Dark","Pink / red","Cloudy","Bloody","Other"]))}
+        ${field("Continent", select("continent", ["Continent","Incontinent","Catheter"], d.continent || "Continent"))}
+        ${field("Color", select("color", ["Yellow","Amber","Dark","Pink / red","Cloudy","Bloody","Other"], d.color || "Yellow"))}
       </div>
-      ${field("Note", input("note", "", {placeholder:"Burning, odor, no void this shift"}))}
-      <div class="actions"><button class="primary" type="submit">Save urine</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Note", input("note", d.note || "", {placeholder:"Burning, odor, no void this shift"}))}
+      ${sheetButtons(tr("saveUrine"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("uf").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     data.at = whenFrom(data);
-    addEntry("urine", data);
+    persistEntry("urine", data, entry);
   };
 }
 
-function stoolForm() {
+function stoolForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Stool</h3>
+    <h3>${tr("stool")}</h3>
     <form id="sf">
-      ${timeField()}
+      ${timeField("Time", entry?.at)}
       <div class="split">
-        ${field("Amount", select("amount", ["Small","Medium","Large","Smear","None this shift"]))}
-        ${field("Consistency", select("consistency", ["Formed","Soft","Loose","Liquid","Hard / constipated","Unknown"]))}
+        ${field("Amount", select("amount", ["Small","Medium","Large","Smear","None this shift"], d.amount || "Small"))}
+        ${field("Consistency", select("consistency", ["Formed","Soft","Loose","Liquid","Hard / constipated","Unknown"], d.consistency || "Formed"))}
       </div>
       <div class="split">
-        ${field("Color", select("color", ["Brown","Dark","Black","Red","Clay","Green","Other"]))}
-        ${field("Continent", select("continent", ["Continent","Incontinent","Ostomy"]))}
+        ${field("Color", select("color", ["Brown","Dark","Black","Red","Clay","Green","Other"], d.color || "Brown"))}
+        ${field("Continent", select("continent", ["Continent","Incontinent","Ostomy"], d.continent || "Continent"))}
       </div>
-      ${field("Note", input("note", "", {placeholder:"Last BM date if none, blood noted"}))}
-      <div class="actions"><button class="primary" type="submit">Save stool</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Note", input("note", d.note || "", {placeholder:"Last BM date if none, blood noted"}))}
+      ${sheetButtons(tr("saveStool"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("sf").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     data.at = whenFrom(data);
-    addEntry("stool", data);
+    persistEntry("stool", data, entry);
   };
 }
 
-function moveForm() {
+function moveForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Movement</h3>
+    <h3>${tr("move")}</h3>
     <form id="mv">
-      ${timeField()}
-      ${field("Activity", select("activity", ["Reposition","Ambulation","Transfer","Dangle","Up in chair","ROM","Bed rest","Refused"]))}
+      ${timeField("Time", entry?.at)}
+      ${field("Activity", select("activity", ["Reposition","Ambulation","Transfer","Dangle","Up in chair","ROM","Bed rest","Refused"], d.activity || "Reposition"))}
       <div class="split">
-        ${field("Position / destination", input("position", "", {placeholder:"Left side, chair, hallway"}))}
-        ${field("Assist", select("assist", ["Independent","Supervision","1 assist","2 assist","Mechanical lift","Total assist"]))}
+        ${field("Position / destination", input("position", d.position || "", {placeholder:"Left side, chair, hallway"}))}
+        ${field("Assist", select("assist", ["Independent","Supervision","1 assist","2 assist","Mechanical lift","Total assist"], d.assist || "Independent"))}
       </div>
       <div class="split">
-        ${field("Device", input("device", "", {placeholder:"Gait belt, walker, cane"}))}
-        ${field("Distance / time", input("distance", "", {placeholder:"50 ft or 30 min"}))}
+        ${field("Device", input("device", d.device || "", {placeholder:"Gait belt, walker, cane"}))}
+        ${field("Distance / time", input("distance", d.distance || "", {placeholder:"50 ft or 30 min"}))}
       </div>
-      ${field("Skin / response", input("note", "", {placeholder:"Heels clear, tolerated well, dizziness"}))}
-      <div class="actions"><button class="primary" type="submit">Save movement</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${field("Skin / response", input("note", d.note || "", {placeholder:"Heels clear, tolerated well, dizziness"}))}
+      ${sheetButtons(tr("saveMove"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("mv").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     data.at = whenFrom(data);
-    addEntry("move", data);
+    persistEntry("move", data, entry);
   };
 }
 
-function noteForm() {
+function noteForm(entry) {
+  const d = entry?.data || {};
   openSheet(`
-    <h3>Shift note</h3>
+    <h3>${tr("shiftNote")}</h3>
     <form id="nf">
-      ${timeField()}
-      ${field("Note", `<textarea name="note" placeholder="Behavior, skin, pain, family, refusal, what you reported to the nurse"></textarea>`)}
-      <div class="actions"><button class="primary" type="submit">Save note</button></div>
-      <button type="button" class="ghost" id="cancel" style="width:100%;margin-top:8px">Cancel</button>
+      ${timeField("Time", entry?.at)}
+      ${field("Note", `<textarea name="note" placeholder="Behavior, skin, pain, family, refusal, what you reported to the nurse">${esc(d.note || "")}</textarea>`)}
+      ${sheetButtons(tr("saveNote"), entry)}
     </form>`);
-  document.getElementById("cancel").onclick = closeSheet;
+  bindSheetChrome(entry);
   document.getElementById("nf").onsubmit = (e) => {
     e.preventDefault();
     const data = formData(e.target);
     if (!data.note) return;
     data.at = whenFrom(data);
-    addEntry("note", data);
+    persistEntry("note", data, entry);
   };
 }
 
@@ -756,7 +872,10 @@ function describe(e) {
     return bits.join(" · ") + (d.note ? ` — ${d.note}` : "");
   }
   if (e.type === "med") return `${d.name} ${d.dose || ""} ${d.route || ""} · ${d.status || ""}${d.note ? " — " + d.note : ""}`.trim();
-  if (e.type === "intake") return `${d.meal || "Intake"} ${d.pct || ""}%${d.ml ? ` · ${d.ml} mL ${d.fluid || ""}` : ""} · ${d.assist || ""}${d.note ? " — " + d.note : ""}`;
+  if (e.type === "intake") {
+    const pct = d.pct ? (/^\d+$/.test(d.pct) ? `${d.pct}%` : d.pct) : "";
+    return `${d.meal || "Intake"} ${pct}${d.ml ? ` · ${d.ml} mL ${d.fluid || ""}` : ""} · ${d.assist || ""}${d.note ? " — " + d.note : ""}`;
+  }
   if (e.type === "urine") return `${d.ml ? d.ml + " mL · " : ""}${d.method || ""} · ${d.continent || ""} · ${d.color || ""}${d.note ? " — " + d.note : ""}`;
   if (e.type === "stool") return `${d.amount || ""} · ${d.consistency || ""} · ${d.color || ""} · ${d.continent || ""}${d.note ? " — " + d.note : ""}`;
   if (e.type === "move") return `${d.activity || ""} ${d.position || ""} · ${d.assist || ""}${d.device ? " · " + d.device : ""}${d.distance ? " · " + d.distance : ""}${d.note ? " — " + d.note : ""}`;
@@ -770,6 +889,16 @@ function sumMl(type) {
   return todayEntries(active().id).filter(e => e.type === type).reduce((s, e) => s + (num(e.data.ml) || 0), 0);
 }
 
+function openEntry(id) {
+  const entry = state.entries.find(x => x.id === id);
+  if (!entry) return;
+  ({vital:vitalForm, med:medForm, intake:foodForm, urine:urineForm, stool:stoolForm, move:moveForm, note:noteForm}[entry.type] || noteForm)(entry);
+}
+
+function bindFeed(root) {
+  root.querySelectorAll("[data-id]").forEach(el => el.onclick = () => openEntry(el.dataset.id));
+}
+
 function renderLog() {
   const p = active();
   if (!canUse()) {
@@ -778,7 +907,7 @@ function renderLog() {
     return;
   }
   if (!p) {
-    document.getElementById("view-log").innerHTML = `<div class="empty">Add a patient to start a shift log.</div>`;
+    document.getElementById("view-log").innerHTML = `<div class="empty">${tr("empty")}</div>`;
     return;
   }
   const vit = lastOf("vital");
@@ -803,12 +932,12 @@ function renderLog() {
       ${flags.length ? `<div class="flags">${flags.map(f => `<div class="flag">${esc(f)}</div>`).join("")}</div>` : ""}
     </article>
     <div class="grid6">
-      <button class="quick vitals" data-form="vital"><b>${tr("vitals")}</b><span>${tr("vitalsSub")}</span></button>
-      <button class="quick meds" data-form="med"><b>${tr("meds")}</b><span>${tr("medsSub")}</span></button>
-      <button class="quick food" data-form="food"><b>${tr("intake")}</b><span>${tr("intakeSub")}</span></button>
-      <button class="quick urine" data-form="urine"><b>${tr("urine")}</b><span>${tr("urineSub")}</span></button>
-      <button class="quick stool" data-form="stool"><b>${tr("stool")}</b><span>${tr("stoolSub")}</span></button>
-      <button class="quick move" data-form="move"><b>${tr("move")}</b><span>${tr("moveSub")}</span></button>
+      <button class="quick vitals" data-form="vital">${ICONS.vitals}<b>${tr("vitals")}</b><span>${tr("vitalsSub")}</span></button>
+      <button class="quick meds" data-form="med">${ICONS.meds}<b>${tr("meds")}</b><span>${tr("medsSub")}</span></button>
+      <button class="quick food" data-form="food">${ICONS.food}<b>${tr("intake")}</b><span>${tr("intakeSub")}</span></button>
+      <button class="quick urine" data-form="urine">${ICONS.urine}<b>${tr("urine")}</b><span>${tr("urineSub")}</span></button>
+      <button class="quick stool" data-form="stool">${ICONS.stool}<b>${tr("stool")}</b><span>${tr("stoolSub")}</span></button>
+      <button class="quick move" data-form="move">${ICONS.move}<b>${tr("move")}</b><span>${tr("moveSub")}</span></button>
     </div>
     <button class="ghost" id="noteBtn" style="width:100%;margin-top:8px">${tr("note")}</button>
     <div class="section-title"><h2>${tr("vitals")}</h2><span>${vit ? fmtTime(vit.at) : tr("tap")}</span></div>
@@ -821,44 +950,39 @@ function renderLog() {
       <button class="vtile" data-form="vital"><div class="k">${tr("pain")}</div><div class="v">${vit && vit.data.pain !== undefined && vit.data.pain !== "" ? esc(vit.data.pain) : "—"}</div><div class="d">0–10</div></button>
       <button class="vtile" data-form="vital"><div class="k">${tr("glucose")}</div><div class="v">${vit && vit.data.glucose ? esc(vit.data.glucose) : "—"}</div><div class="d">${vit && vit.data.weight ? esc(vit.data.weight + " lb") : "mg/dL"}</div></button>
     </div>
-    <div class="section-title"><h2>Today</h2><span>${new Date().toLocaleDateString()}</span></div>
+    <div class="section-title"><h2>${tr("today")}</h2><span>${new Date().toLocaleDateString()}</span></div>
     <div class="stats">
-      <div class="stat"><div class="k">Last vitals</div><div class="v">${vit ? fmtTime(vit.at) : "—"}</div><div class="d">${vit ? esc(describe(vit)) : "Not charted"}</div></div>
-      <div class="stat"><div class="k">Intake</div><div class="v">${sumMl("intake")} mL</div><div class="d">${lastMeal ? esc((lastMeal.data.meal || "") + " " + (lastMeal.data.pct || "") + "%") : "No meal logged"}</div></div>
-      <div class="stat"><div class="k">Urine</div><div class="v">${sumMl("urine")} mL</div><div class="d">${todayEntries(p.id).filter(e => e.type === "urine").length} entries</div></div>
-      <div class="stat"><div class="k">Turns / activity</div><div class="v">${turns}</div><div class="d">${lastOf("stool") ? "Last BM " + fmtDateTime(lastOf("stool").at) : "No BM logged"}</div></div>
+      <div class="stat"><div class="k">${tr("lastVitals")}</div><div class="v">${vit ? fmtTime(vit.at) : "—"}</div><div class="d">${vit ? esc(describe(vit)) : tr("notCharted")}</div></div>
+      <div class="stat"><div class="k">${tr("intake")}</div><div class="v">${sumMl("intake")} mL</div><div class="d">${lastMeal ? esc((lastMeal.data.meal || "") + " " + (lastMeal.data.pct || "") + (/^\d+$/.test(lastMeal.data.pct || "") ? "%" : "")) : tr("noMeal")}</div></div>
+      <div class="stat"><div class="k">${tr("urine")}</div><div class="v">${sumMl("urine")} mL</div><div class="d">${todayEntries(p.id).filter(e => e.type === "urine").length} ${tr("entries")}</div></div>
+      <div class="stat"><div class="k">${tr("move")}</div><div class="v">${turns}</div><div class="d">${lastOf("stool") ? tr("lastBm") + " " + fmtDateTime(lastOf("stool").at) : tr("noBm")}</div></div>
     </div>
-    <div class="section-title"><h2>Latest</h2><span>tap an entry to delete</span></div>
+    <div class="section-title"><h2>${tr("latest")}</h2><span>${tr("editHint")}</span></div>
     <div class="feed" id="feed"></div>
   `;
   document.getElementById("switchBtn").onclick = switcher;
-  document.getElementById("noteBtn").onclick = noteForm;
+  document.getElementById("noteBtn").onclick = () => noteForm();
   document.querySelectorAll("[data-form]").forEach(btn => {
     btn.onclick = () => ({vital:vitalForm, med:medForm, food:foodForm, urine:urineForm, stool:stoolForm, move:moveForm}[btn.dataset.form])();
   });
   const feed = document.getElementById("feed");
   const list = todayEntries(p.id).slice(0, 12);
-  feed.innerHTML = list.length ? list.map(e => entryHtml(e)).join("") : `<div class="empty">Nothing logged today. Use the buttons above.</div>`;
-  feed.querySelectorAll("[data-id]").forEach(el => el.onclick = () => {
-    if (confirm("Delete this entry?")) {
-      state.entries = state.entries.filter(x => x.id !== el.dataset.id);
-      save(); render();
-    }
-  });
+  feed.innerHTML = list.length ? list.map(e => entryHtml(e)).join("") : `<div class="empty">${tr("nothing")}</div>`;
+  bindFeed(feed);
 }
 
 function entryHtml(e) {
-  const labels = {vital:"Vitals", med:"Med", intake:"Intake", urine:"Urine", stool:"Stool", move:"Move", note:"Note"};
-  return `<article class="entry" data-id="${e.id}">
+  const labels = {vital:tr("vitals"), med:tr("meds"), intake:tr("intake"), urine:tr("urine"), stool:tr("stool"), move:tr("move"), note:tr("shiftNote")};
+  return `<button class="entry" data-id="${e.id}">
     <div class="when">${fmtTime(e.at)}</div>
     <div><div class="what">${esc(labels[e.type] || e.type)}</div><div class="detail">${esc(describe(e))}</div></div>
     <span class="tag ${e.type}">${esc(labels[e.type] || "")}</span>
-  </article>`;
+  </button>`;
 }
 
 function switcher() {
-  const cards = state.patients.map(p => `<button class="list-btn" data-id="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || "No room")} · ${esc(p.allergies || "")}</div></button>`).join("");
-  openSheet(`<h3>Patients</h3>${cards}<button class="primary" id="newP" style="width:100%;margin-top:8px">Add patient</button><button class="ghost" id="cancel" style="width:100%;margin-top:8px">Close</button>`);
+  const cards = state.patients.map(p => `<button class="list-btn" data-id="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${esc(p.allergies || "")}</div></button>`).join("");
+  openSheet(`<h3>${tr("patients")}</h3>${cards}<button class="primary" id="newP" style="width:100%;margin-top:8px">${tr("addPatientBtn")}</button><button class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("close")}</button>`);
   document.getElementById("cancel").onclick = closeSheet;
   document.getElementById("newP").onclick = () => patientForm();
   document.querySelectorAll("#panel [data-id]").forEach(b => b.onclick = () => {
@@ -866,19 +990,31 @@ function switcher() {
   });
 }
 
+function timelineList() {
+  const p = active();
+  let list = entriesFor(p.id);
+  if (timelineFilter.type !== "all") list = list.filter(e => e.type === timelineFilter.type);
+  if (timelineFilter.q) {
+    const q = timelineFilter.q.toLowerCase();
+    list = list.filter(e => `${e.type} ${describe(e)}`.toLowerCase().includes(q));
+  }
+  return list;
+}
+
 function renderTimeline() {
   if (!canUse()) { document.getElementById("view-timeline").innerHTML = paywallHtml(); document.getElementById("enterCode").onclick = askCode; return; }
   const p = active();
-  const list = entriesFor(p.id);
+  const types = [["all", tr("all")], ["vital", tr("vitals")], ["med", tr("meds")], ["intake", tr("intake")], ["urine", tr("urine")], ["stool", tr("stool")], ["move", tr("move")], ["note", tr("shiftNote")]];
+  const list = timelineList();
   document.getElementById("view-timeline").innerHTML = `
-    <div class="section-title"><h2>${esc(p.name)}</h2><span>${list.length} entries</span></div>
-    <div class="feed">${list.length ? list.map(entryHtml).join("") : `<div class="empty">No history yet.</div>`}</div>`;
-  document.querySelectorAll("#view-timeline [data-id]").forEach(el => el.onclick = () => {
-    if (confirm("Delete this entry?")) {
-      state.entries = state.entries.filter(x => x.id !== el.dataset.id);
-      save(); render();
-    }
-  });
+    <div class="section-title"><h2>${esc(p.name)}</h2><span>${list.length} ${tr("entries")}</span></div>
+    <input class="search" id="timelineSearch" type="search" placeholder="${tr("search")}" value="${esc(timelineFilter.q)}" />
+    <div class="filters">${types.map(([id, label]) => `<button data-filter="${id}" class="${timelineFilter.type === id ? "on" : ""}">${esc(label)}</button>`).join("")}</div>
+    <div class="feed" id="timelineFeed">${list.length ? list.map(entryHtml).join("") : `<div class="empty">${tr("noHistory")}</div>`}</div>`;
+  const search = document.getElementById("timelineSearch");
+  search.oninput = () => { timelineFilter.q = search.value; renderTimeline(); search.focus(); search.setSelectionRange(search.value.length, search.value.length); };
+  document.querySelectorAll("[data-filter]").forEach(btn => btn.onclick = () => { timelineFilter.type = btn.dataset.filter; renderTimeline(); });
+  bindFeed(document.getElementById("timelineFeed"));
 }
 
 function buildReport() {
@@ -909,31 +1045,43 @@ function renderReport() {
   if (!canUse()) { document.getElementById("view-report").innerHTML = paywallHtml(); document.getElementById("enterCode").onclick = askCode; return; }
   const text = buildReport();
   document.getElementById("view-report").innerHTML = `
-    <div class="section-title"><h2>End of shift</h2><span>${esc(active().name)}</span></div>
+    <div class="section-title"><h2>${tr("endOfShift")}</h2><span>${esc(active().name)}</span></div>
     <div class="report" id="reportText">${esc(text)}</div>
     <div class="actions">
-      <button class="primary" id="copyReport">Copy report</button>
+      <button class="primary" id="copyReport">${tr("copyReport")}</button>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="shareReport" style="flex:1">${tr("shareReport")}</button>
+      <button class="ghost" id="printReport" style="flex:1">${tr("printReport")}</button>
     </div>
     <p class="tiny">Paste into your notes app or read it in report. Do not put this file in the chart unless your facility allows personal aids.</p>`;
   document.getElementById("copyReport").onclick = async () => {
-    try { await navigator.clipboard.writeText(text); document.getElementById("copyReport").textContent = "Copied"; }
+    try { await navigator.clipboard.writeText(text); document.getElementById("copyReport").textContent = tr("copied"); }
     catch { alert("Select the report and copy it manually."); }
   };
+  document.getElementById("shareReport").onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: "Daily Log", text }); return; } catch {}
+    }
+    try { await navigator.clipboard.writeText(text); document.getElementById("shareReport").textContent = tr("copied"); }
+    catch { alert("Select the report and copy it manually."); }
+  };
+  document.getElementById("printReport").onclick = () => window.print();
 }
 
 function renderMore() {
   document.getElementById("view-more").innerHTML = `
     <div class="section-title"><h2>${tr("patients")}</h2></div>
-    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || "No room")} · tap to edit</div></button>`).join("")}
-    <button class="primary" id="add2" style="width:100%;margin:8px 0">Add patient</button>
-    <div class="section-title"><h2>Backup</h2></div>
+    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
+    <button class="primary" id="add2" style="width:100%;margin:8px 0">${tr("addPatientBtn")}</button>
+    <div class="section-title"><h2>${tr("backup")}</h2></div>
     <div class="actions">
-      <button class="ghost" id="exportBtn" style="flex:1">Export backup</button>
-      <button class="ghost" id="importBtn" style="flex:1">Import</button>
+      <button class="ghost" id="exportBtn" style="flex:1">${tr("export")}</button>
+      <button class="ghost" id="importBtn" style="flex:1">${tr("import")}</button>
     </div>
     <input id="importFile" type="file" accept="application/json" class="hide" />
-    <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input id="h24" type="checkbox" ${state.hour24 ? "checked" : ""} style="width:auto;min-height:0" /> 24-hour time</label>
-    <button class="danger" id="wipe" style="width:100%;margin-top:16px">Erase all data on this device</button>
+    <label class="checkline"><input id="h24" type="checkbox" ${state.hour24 ? "checked" : ""} /> ${tr("hour24")}</label>
+    <button class="danger" id="wipe" style="width:100%;margin-top:16px">${tr("erase")}</button>
     <div class="section-title"><h2>${tr("plan")}</h2></div>
     <p class="sub" id="planMore"></p>
     <button class="ghost" id="enterCode" style="width:100%;margin-top:8px">${tr("enterCode")}</button>
@@ -992,7 +1140,10 @@ function render() {
   document.getElementById("addPatientBtn").textContent = tr("addPatient");
   document.querySelector(".eyebrow").textContent = tr("charting");
   document.getElementById("installHint").textContent = tr("install");
-  document.querySelectorAll("nav.tabs button").forEach((b) => { b.textContent = tr(b.dataset.view === "log" ? "log" : b.dataset.view); });
+  document.querySelectorAll("nav.tabs button").forEach((b) => {
+    const key = b.dataset.view === "log" ? "log" : b.dataset.view;
+    b.innerHTML = `${ICONS[key] || ""}<span>${tr(key)}</span>`;
+  });
   const view = document.querySelector("nav.tabs button.on")?.dataset.view || "log";
   ["log","timeline","report","more"].forEach(v => document.getElementById("view-" + v).classList.toggle("hide", v !== view));
   if (view === "log") renderLog();
