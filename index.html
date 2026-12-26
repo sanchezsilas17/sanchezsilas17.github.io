@@ -121,9 +121,14 @@
   .roster-card.on.due .rroom, .roster-card.on.due .rname, .roster-card.on.due .rmeta { color: #f7f1e6; }
   .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--champagne); font-weight: 700; }
-  h1 { font-family: var(--serif); font-size: 30px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -0.03em; }
+  h1 { font-family: var(--serif); font-size: 30px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
+  .eyebrow { white-space: nowrap; }
   .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
-  .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  @media (max-width: 420px) {
+    h1 { font-size: 26px; }
+    .icon-btn { padding: 8px 10px; }
+  }
   .icon-btn, .ghost {
     background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
     border-radius: 14px; padding: 10px 12px; min-height: 44px; min-width: 44px;
@@ -253,6 +258,7 @@
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card-2); border-radius: 16px; padding: 4px; margin: 4px 0 14px; }
   .seg button {
     background: transparent; border: 0; border-radius: 12px; min-height: 44px; font-weight: 700; color: var(--muted);
+    font-size: 13px; line-height: 1.2; padding: 8px 10px;
   }
   .seg button.on { background: var(--olive); color: #f7f1e6; }
   .audit { display: flex; flex-direction: column; gap: 12px; }
@@ -347,7 +353,7 @@ const I18N = {
     checksOf: "checks", justNow: "just now", minAgo: "m ago", hrAgo: "h ago", searchPatients: "Search room or name",
     roundHint: "Gold means not checked in 2+ hours",
     privacyOn: "Initials", privacyOff: "Aa", privacyMode: "Privacy / initials mode",
-    currentPatient: "Current patient", shiftAudit: "All patients (Shift audit)",
+    currentPatient: "Current patient", shiftAudit: "Shift audit",
     copyChartNote: "Copy chart note", copyAll: "Copy all", shareShift: "Share shift summary",
     exportCsv: "Export CSV", printAudit: "Print shift audit", startNewShift: "Start new shift",
     confirmNewShift: "Clear today's logged entries and start a new shift?",
@@ -378,7 +384,7 @@ const I18N = {
     checksOf: "revisiones", justNow: "ahora", minAgo: " min", hrAgo: " h", searchPatients: "Buscar cuarto o nombre",
     roundHint: "Dorado: sin revisar en 2+ horas",
     privacyOn: "Iniciales", privacyOff: "Aa", privacyMode: "Privacidad / iniciales",
-    currentPatient: "Paciente actual", shiftAudit: "Todos (auditoría)",
+    currentPatient: "Paciente actual", shiftAudit: "Auditoría",
     copyChartNote: "Copiar nota", copyAll: "Copiar todo", shareShift: "Compartir resumen",
     exportCsv: "Exportar CSV", printAudit: "Imprimir auditoría", startNewShift: "Nuevo turno",
     confirmNewShift: "¿Borrar las notas de hoy y empezar un turno nuevo?",
@@ -494,7 +500,7 @@ const CHECK_GOAL = 6;
 const DUE_MS = 2 * 60 * 60 * 1000;
 const CHECK_GAP_MS = 30 * 60 * 1000;
 let rosterQuery = "";
-let scrollPillAfterRender = false;
+let scrollPillAfterRender = true;
 
 function firstName(name) {
   const raw = String(name || "").trim();
@@ -1530,7 +1536,8 @@ function render() {
   document.getElementById("langBtn").textContent = state.lang === "es" ? "EN" : "ES";
   document.getElementById("addPatientBtn").textContent = tr("addPatient");
   const privacyBtn = document.getElementById("privacyBtn");
-  privacyBtn.textContent = state.privacyInitials ? tr("privacyOn") : tr("privacyOff");
+  privacyBtn.textContent = tr("privacyOff");
+  privacyBtn.title = tr("privacyMode");
   privacyBtn.classList.toggle("on", !!state.privacyInitials);
   privacyBtn.setAttribute("aria-pressed", state.privacyInitials ? "true" : "false");
   document.querySelector(".eyebrow").textContent = tr("charting");
