@@ -250,6 +250,23 @@
   .search { margin: 4px 0 12px; }
   .checkline { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 44px; color: var(--ink); font-size: 15px; }
   .checkline input { width: 22px; min-height: 22px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card-2); border-radius: 16px; padding: 4px; margin: 4px 0 14px; }
+  .seg button {
+    background: transparent; border: 0; border-radius: 12px; min-height: 44px; font-weight: 700; color: var(--muted);
+  }
+  .seg button.on { background: var(--olive); color: #f7f1e6; }
+  .audit { display: flex; flex-direction: column; gap: 12px; }
+  .audit-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+  }
+  .audit-card.due { border-color: rgba(176,137,72,.45); background: linear-gradient(180deg, #fffdf8, #f8f1e2); }
+  .audit-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .audit-head h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+  .audit-head span { color: var(--muted); font-size: 12px; font-weight: 700; }
+  .audit-line { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.4; }
+  .audit-entry { display: grid; grid-template-columns: 64px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; }
+  .audit-entry .when { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .icon-btn.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
   @media (min-width: 800px) {
     .app { max-width: 880px; padding-left: 28px; padding-right: 28px; }
     .chrome { margin-left: -28px; margin-right: -28px; }
@@ -268,9 +285,10 @@
   }
   @media print {
     body { background: white; }
-    nav.tabs, header.top, .patient-bar, .chrome, .actions, .install { display: none !important; }
+    nav.tabs, header.top, .patient-bar, .chrome, .actions, .install, .seg, .tiny { display: none !important; }
     .app { padding: 0; max-width: none; }
     .report { border: 0; }
+    .audit-card { break-inside: avoid; box-shadow: none; }
   }
 </style>
 </head>
@@ -285,6 +303,7 @@
         <div class="sub" id="planLine"></div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" id="privacyBtn" aria-label="Privacy initials">Aa</button>
         <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
         <button class="icon-btn" id="addPatientBtn">+ Patient</button>
       </div>
@@ -327,6 +346,14 @@ const I18N = {
     prevPatient: "‹ Prev", nextPatient: "Next ›", allPatients: "All", dueNow: "Due", noChecks: "No checks yet",
     checksOf: "checks", justNow: "just now", minAgo: "m ago", hrAgo: "h ago", searchPatients: "Search room or name",
     roundHint: "Gold means not checked in 2+ hours",
+    privacyOn: "Initials", privacyOff: "Aa", privacyMode: "Privacy / initials mode",
+    currentPatient: "Current patient", shiftAudit: "All patients (Shift audit)",
+    copyChartNote: "Copy chart note", copyAll: "Copy all", shareShift: "Share shift summary",
+    exportCsv: "Export CSV", printAudit: "Print shift audit", startNewShift: "Start new shift",
+    confirmNewShift: "Clear today's logged entries and start a new shift?",
+    keepRoster: "Keep the patient roster ready for the next shift?",
+    chartNoteHelp: "Copy into PointClickCare, Oracle Cerner, or ALIS. Follow facility policy.",
+    auditHelp: "Shift audit covers every patient, sorted by room, with check counts and timestamped entries.",
     install: "Open this page in Safari, tap Share, then Add to Home Screen. A file from Files cannot be added.",
     vitals: "Vitals", vitalsSub: "BP and all", meds: "Meds", medsSub: "Given / held", intake: "Intake", intakeSub: "Meal + mL",
     urine: "Urine", urineSub: "Void / Foley", stool: "Stool", stoolSub: "BM log", move: "Movement", moveSub: "Turns / walk",
@@ -350,6 +377,14 @@ const I18N = {
     prevPatient: "‹ Ant.", nextPatient: "Sig. ›", allPatients: "Todos", dueNow: "Toca", noChecks: "Sin revisar",
     checksOf: "revisiones", justNow: "ahora", minAgo: " min", hrAgo: " h", searchPatients: "Buscar cuarto o nombre",
     roundHint: "Dorado: sin revisar en 2+ horas",
+    privacyOn: "Iniciales", privacyOff: "Aa", privacyMode: "Privacidad / iniciales",
+    currentPatient: "Paciente actual", shiftAudit: "Todos (auditoría)",
+    copyChartNote: "Copiar nota", copyAll: "Copiar todo", shareShift: "Compartir resumen",
+    exportCsv: "Exportar CSV", printAudit: "Imprimir auditoría", startNewShift: "Nuevo turno",
+    confirmNewShift: "¿Borrar las notas de hoy y empezar un turno nuevo?",
+    keepRoster: "¿Dejar la lista de pacientes lista para el siguiente turno?",
+    chartNoteHelp: "Copie a PointClickCare, Oracle Cerner o ALIS. Siga la política del centro.",
+    auditHelp: "La auditoría cubre a cada paciente, por cuarto, con revisiones y horas.",
     install: "Abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. Un archivo de Archivos no se puede agregar.",
     vitals: "Signos vitales", vitalsSub: "PA y todo", meds: "Medicamentos", medsSub: "Dado / retenido", intake: "Ingesta", intakeSub: "Comida + mL",
     urine: "Orina", urineSub: "Micción / sonda", stool: "Heces", stoolSub: "Evacuación", move: "Movimiento", moveSub: "Cambios / marcha",
@@ -401,7 +436,8 @@ const defaultState = () => ({
   entries: [],
   activeId: "demo",
   hour24: true,
-  lang: "en"
+  lang: "en",
+  privacyInitials: false
 });
 
 let state = load();
@@ -466,6 +502,21 @@ function firstName(name) {
   if (raw.includes(",")) return raw.split(",")[1].trim().split(/\s+/)[0] || raw;
   return raw.split(/\s+/)[0];
 }
+function initialsOf(name) {
+  const raw = String(name || "").trim();
+  if (!raw) return "—";
+  let parts;
+  if (raw.includes(",")) {
+    const [last, first] = raw.split(",").map((s) => s.trim());
+    parts = `${first || ""} ${last || ""}`.trim().split(/\s+/);
+  } else {
+    parts = raw.split(/\s+/);
+  }
+  return parts.filter(Boolean).map((p) => p[0].toUpperCase() + ".").join(" ");
+}
+function displayName(name) {
+  return state.privacyInitials ? initialsOf(name) : (name || "");
+}
 function roomSortValue(room) {
   const s = String(room || "").trim();
   const m = s.match(/^(\d+)\s*([A-Za-z].*)?$/);
@@ -515,7 +566,8 @@ function agoLabel(iso) {
 }
 function pillLabel(p) {
   const room = p.room || tr("noRoom");
-  return `${room} · ${firstName(p.name)}`;
+  const who = state.privacyInitials ? initialsOf(p.name) : firstName(p.name);
+  return `${room} · ${who}`;
 }
 function checkLabel(pid) {
   return `${todayCheckCount(pid)}/${CHECK_GOAL} ${tr("checksOf")}`;
@@ -536,8 +588,11 @@ function stepPatient(dir) {
   selectPatient(next.id);
 }
 function scrollActivePillIntoView() {
-  const pill = document.querySelector("#patientPills .ppill.on");
-  if (pill) pill.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  const row = document.getElementById("patientPills");
+  const pill = row?.querySelector(".ppill.on");
+  if (!row || !pill) return;
+  const left = pill.offsetLeft - (row.clientWidth - pill.clientWidth) / 2;
+  row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
 }
 function renderPatientBar() {
   const bar = document.getElementById("patientBar");
@@ -584,7 +639,7 @@ function rosterGridHtml(query) {
     const on = p.id === state.activeId;
     return `<button type="button" class="roster-card${on ? " on" : ""}${due ? " due" : ""}" data-jump="${esc(p.id)}">
       <div class="rroom">${esc(p.room || tr("noRoom"))}${due ? " · " + tr("dueNow") : ""}</div>
-      <div class="rname">${esc(p.name)}</div>
+      <div class="rname">${esc(displayName(p.name))}</div>
       <div class="rmeta">${esc(agoLabel(lastLoggedAt(p.id)))} · ${esc(checkLabel(p.id))}</div>
     </button>`;
   }).join("")}</div>`;
@@ -1157,7 +1212,7 @@ function renderLog() {
     <article class="patient-card">
       <div class="row">
         <div>
-          <div class="pname">${esc(p.name)}</div>
+          <div class="pname">${esc(displayName(p.name))}</div>
           <div class="sub">${esc(p.diet || tr("dietMissing"))}</div>
         </div>
         <button class="room" id="switchBtn">${esc(p.room || tr("noRoom"))}</button>
@@ -1237,7 +1292,7 @@ function renderTimeline() {
   const types = [["all", tr("all")], ["vital", tr("vitals")], ["med", tr("meds")], ["intake", tr("intake")], ["urine", tr("urine")], ["stool", tr("stool")], ["move", tr("move")], ["note", tr("shiftNote")]];
   const list = timelineList();
   document.getElementById("view-timeline").innerHTML = `
-    <div class="section-title"><h2>${esc(p.name)}</h2><span>${list.length} ${tr("entries")}</span></div>
+    <div class="section-title"><h2>${esc(displayName(p.name))}</h2><span>${list.length} ${tr("entries")}</span></div>
     <input class="search" id="timelineSearch" type="search" placeholder="${tr("search")}" value="${esc(timelineFilter.q)}" />
     <div class="filters">${types.map(([id, label]) => `<button data-filter="${id}" class="${timelineFilter.type === id ? "on" : ""}">${esc(label)}</button>`).join("")}</div>
     <div class="feed" id="timelineFeed">${list.length ? list.map(entryHtml).join("") : `<div class="empty">${tr("noHistory")}</div>`}</div>`;
@@ -1247,63 +1302,167 @@ function renderTimeline() {
   bindFeed(document.getElementById("timelineFeed"));
 }
 
-function buildReport() {
-  const p = active();
-  const todays = todayEntries(p.id).slice().reverse();
+let reportScope = "one";
+
+function todayEntriesChrono(pid) {
+  return todayEntries(pid).slice().sort((a, b) => new Date(a.at) - new Date(b.at));
+}
+function sumMlFor(pid, type) {
+  return todayEntries(pid).filter(e => e.type === type).reduce((s, e) => s + (num(e.data.ml) || 0), 0);
+}
+function chartNoteFor(p) {
+  const todays = todayEntriesChrono(p.id);
+  const by = {vital:[], med:[], intake:[], urine:[], stool:[], move:[], note:[]};
+  todays.forEach(e => by[e.type]?.push(`${fmtTime(e.at)}  ${describe(e)}`));
   const lines = [];
-  lines.push(`CNA DAILY LOG — ${new Date().toLocaleDateString()}`);
-  lines.push(`${p.name}  Room ${p.room || "—"}`);
+  lines.push(`Room ${p.room || "—"} — ${displayName(p.name)}`);
+  lines.push(`Date: ${new Date().toLocaleDateString()}`);
   lines.push(`Allergies: ${p.allergies || "—"}`);
   lines.push(`Diet: ${p.diet || "—"}`);
   lines.push(`Code: ${p.code || "—"}  Precautions: ${p.precautions || "—"}`);
+  lines.push(`Checks: ${todayCheckCount(p.id)}/${CHECK_GOAL}`);
   lines.push("");
-  lines.push(`INTAKE ${sumMl("intake")} mL    URINE ${sumMl("urine")} mL`);
-  const by = {vital:[], med:[], intake:[], urine:[], stool:[], move:[], note:[]};
-  todays.forEach(e => by[e.type]?.push(`${fmtTime(e.at)}  ${describe(e)}`));
-  const titles = {vital:"VITALS", med:"MEDICATIONS", intake:"FOOD / FLUIDS", urine:"URINE", stool:"STOOL", move:"MOVEMENT", note:"NOTES"};
-  Object.keys(titles).forEach(k => {
-    lines.push("");
-    lines.push(titles[k]);
-    lines.push(by[k].length ? by[k].join("\n") : "—");
-  });
+  lines.push("VITALS");
+  lines.push(by.vital.length ? by.vital.join("\n") : "—");
+  lines.push("");
+  lines.push("INTAKE / OUTPUT");
+  lines.push(`Intake ${sumMlFor(p.id, "intake")} mL    Urine ${sumMlFor(p.id, "urine")} mL`);
+  lines.push(by.intake.length ? by.intake.join("\n") : "Intake: —");
+  lines.push(by.urine.length ? by.urine.join("\n") : "Urine: —");
+  lines.push(by.stool.length ? by.stool.join("\n") : "Stool: —");
+  lines.push("");
+  lines.push("MEDS");
+  lines.push(by.med.length ? by.med.join("\n") : "—");
+  lines.push("");
+  lines.push("MOVEMENT / TURNS");
+  lines.push(by.move.length ? by.move.join("\n") : "—");
+  lines.push("");
+  lines.push("SHIFT NOTES");
+  lines.push(by.note.length ? by.note.join("\n") : "—");
   lines.push("");
   lines.push("Personal shift aid only. Copy into the official record per facility policy. Not a medical record.");
   return lines.join("\n");
 }
+function buildReport() { return chartNoteFor(active()); }
+function shiftSummaryText() {
+  const blocks = patientsInRoundOrder().map(p => chartNoteFor(p));
+  return [`CNA SHIFT AUDIT — ${new Date().toLocaleDateString()}`, `${patientsInRoundOrder().length} patients`, "", blocks.join("\n\n----------\n\n")].join("\n");
+}
+function auditHtml() {
+  return `<div class="audit" id="auditSheet">${patientsInRoundOrder().map(p => {
+    const todays = todayEntriesChrono(p.id);
+    const due = isDue(p.id);
+    return `<article class="audit-card${due ? " due" : ""}">
+      <div class="audit-head">
+        <h3>${esc(p.room || tr("noRoom"))} · ${esc(displayName(p.name))}</h3>
+        <span>${esc(checkLabel(p.id))}</span>
+      </div>
+      <div class="audit-line">${esc(agoLabel(lastLoggedAt(p.id)))} · ${tr("allergies")}: ${esc(p.allergies || "—")} · ${esc(p.diet || tr("dietMissing"))}</div>
+      ${todays.length ? todays.map(e => `<div class="audit-entry"><div class="when">${fmtTime(e.at)}</div><div>${esc(describe(e))}</div></div>`).join("") : `<div class="audit-line">${tr("nothing")}</div>`}
+    </article>`;
+  }).join("")}</div>`;
+}
+function csvEscape(v) {
+  const s = String(v ?? "");
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function shiftCsv() {
+  const rows = [["Date", "Time", "Room", "Patient", "Type", "Details"]];
+  const labels = {vital:"Vitals", med:"Meds", intake:"Intake", urine:"Urine", stool:"Stool", move:"Movement", note:"Note"};
+  patientsInRoundOrder().forEach(p => {
+    todayEntriesChrono(p.id).forEach(e => {
+      const d = new Date(e.at);
+      rows.push([
+        d.toLocaleDateString(),
+        fmtTime(e.at),
+        p.room || "",
+        displayName(p.name),
+        labels[e.type] || e.type,
+        describe(e)
+      ]);
+    });
+  });
+  return rows.map(r => r.map(csvEscape).join(",")).join("\n");
+}
+function downloadText(filename, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+    if (btn) btn.textContent = tr("copied");
+  } catch {
+    alert("Select the report and copy it manually.");
+  }
+}
+async function shareText(text, btn) {
+  if (navigator.share) {
+    try { await navigator.share({ title: "Daily Log", text }); return; } catch {}
+  }
+  await copyText(text, btn);
+}
+function startNewShift() {
+  if (!confirm(tr("confirmNewShift"))) return;
+  const keepRoster = confirm(tr("keepRoster"));
+  if (keepRoster) {
+    const today = todayKey();
+    state.entries = state.entries.filter(e => todayKey(e.at) !== today);
+  } else {
+    state = Object.assign(defaultState(), {
+      trialStart: state.trialStart,
+      license: state.license,
+      lang: state.lang,
+      hour24: state.hour24,
+      privacyInitials: state.privacyInitials
+    });
+  }
+  save();
+  render();
+}
 
 function renderReport() {
   if (!canUse()) { document.getElementById("view-report").innerHTML = paywallHtml(); document.getElementById("enterCode").onclick = askCode; return; }
-  const text = buildReport();
+  const one = reportScope !== "all";
+  const text = one ? buildReport() : shiftSummaryText();
   document.getElementById("view-report").innerHTML = `
-    <div class="section-title"><h2>${tr("endOfShift")}</h2><span>${esc(active().name)}</span></div>
-    <div class="report" id="reportText">${esc(text)}</div>
+    <div class="section-title"><h2>${tr("endOfShift")}</h2><span>${one ? esc(displayName(active().name)) : `${patientsInRoundOrder().length} ${tr("patients")}`}</span></div>
+    <div class="seg" id="reportScope">
+      <button type="button" data-scope="one" class="${one ? "on" : ""}">${tr("currentPatient")}</button>
+      <button type="button" data-scope="all" class="${one ? "" : "on"}">${tr("shiftAudit")}</button>
+    </div>
+    ${one ? `<div class="report" id="reportText">${esc(text)}</div>` : auditHtml()}
     <div class="actions">
-      <button class="primary" id="copyReport">${tr("copyReport")}</button>
+      <button class="primary" id="copyReport">${one ? tr("copyChartNote") : tr("copyAll")}</button>
     </div>
     <div class="actions">
-      <button class="ghost" id="shareReport" style="flex:1">${tr("shareReport")}</button>
-      <button class="ghost" id="printReport" style="flex:1">${tr("printReport")}</button>
+      <button class="ghost" id="shareReport" style="flex:1">${tr("shareShift")}</button>
+      <button class="ghost" id="printReport" style="flex:1">${one ? tr("printReport") : tr("printAudit")}</button>
     </div>
-    <p class="tiny">Paste into your notes app or read it in report. Do not put this file in the chart unless your facility allows personal aids.</p>`;
-  document.getElementById("copyReport").onclick = async () => {
-    try { await navigator.clipboard.writeText(text); document.getElementById("copyReport").textContent = tr("copied"); }
-    catch { alert("Select the report and copy it manually."); }
-  };
-  document.getElementById("shareReport").onclick = async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: "Daily Log", text }); return; } catch {}
-    }
-    try { await navigator.clipboard.writeText(text); document.getElementById("shareReport").textContent = tr("copied"); }
-    catch { alert("Select the report and copy it manually."); }
-  };
+    ${one ? "" : `<div class="actions"><button class="ghost" id="csvReport" style="flex:1">${tr("exportCsv")}</button></div>`}
+    <button class="ghost" id="newShiftBtn" style="width:100%;margin-top:8px">${tr("startNewShift")}</button>
+    <p class="tiny">${one ? tr("chartNoteHelp") : tr("auditHelp")}</p>`;
+  document.querySelectorAll("#reportScope [data-scope]").forEach(btn => {
+    btn.onclick = () => { reportScope = btn.dataset.scope; renderReport(); };
+  });
+  document.getElementById("copyReport").onclick = () => copyText(text, document.getElementById("copyReport"));
+  document.getElementById("shareReport").onclick = () => shareText(text, document.getElementById("shareReport"));
   document.getElementById("printReport").onclick = () => window.print();
+  const csvBtn = document.getElementById("csvReport");
+  if (csvBtn) csvBtn.onclick = () => downloadText(`daily-log-shift-${new Date().toISOString().slice(0,10)}.csv`, shiftCsv(), "text/csv");
+  document.getElementById("newShiftBtn").onclick = startNewShift;
 }
 
 function renderMore() {
   document.getElementById("view-more").innerHTML = `
     <div class="section-title"><h2>${tr("patients")}</h2></div>
-    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
+    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(displayName(p.name))}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
     <button class="primary" id="add2" style="width:100%;margin:8px 0">${tr("addPatientBtn")}</button>
+    <label class="checkline"><input id="privacyToggle" type="checkbox" ${state.privacyInitials ? "checked" : ""} /> ${tr("privacyMode")}</label>
+    <button class="ghost" id="newShiftMore" style="width:100%;margin-top:8px">${tr("startNewShift")}</button>
     <div class="section-title"><h2>${tr("backup")}</h2></div>
     <div class="actions">
       <button class="ghost" id="exportBtn" style="flex:1">${tr("export")}</button>
@@ -1321,6 +1480,8 @@ function renderMore() {
   document.getElementById("add2").onclick = () => patientForm();
   document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => patientForm(state.patients.find(p => p.id === b.dataset.edit)));
   document.getElementById("h24").onchange = (e) => { state.hour24 = e.target.checked; save(); render(); };
+  document.getElementById("privacyToggle").onchange = (e) => { state.privacyInitials = e.target.checked; save(); render(); };
+  document.getElementById("newShiftMore").onclick = startNewShift;
   document.getElementById("exportBtn").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
     const a = document.createElement("a");
@@ -1368,6 +1529,10 @@ function render() {
   if (planLine) planLine.textContent = licenseActive() ? tr("paid") : `${Math.max(trialDaysLeft(), 0)} ${tr("trialLeft")}`;
   document.getElementById("langBtn").textContent = state.lang === "es" ? "EN" : "ES";
   document.getElementById("addPatientBtn").textContent = tr("addPatient");
+  const privacyBtn = document.getElementById("privacyBtn");
+  privacyBtn.textContent = state.privacyInitials ? tr("privacyOn") : tr("privacyOff");
+  privacyBtn.classList.toggle("on", !!state.privacyInitials);
+  privacyBtn.setAttribute("aria-pressed", state.privacyInitials ? "true" : "false");
   document.querySelector(".eyebrow").textContent = tr("charting");
   document.getElementById("installHint").textContent = tr("install");
   document.querySelectorAll("nav.tabs button").forEach((b) => {
@@ -1387,8 +1552,10 @@ document.querySelectorAll("nav.tabs button").forEach(btn => btn.onclick = () => 
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("on"));
   btn.classList.add("on");
   render();
+  window.scrollTo(0, 0);
 });
 document.getElementById("addPatientBtn").onclick = () => patientForm();
+document.getElementById("privacyBtn").onclick = () => { state.privacyInitials = !state.privacyInitials; save(); render(); };
 document.getElementById("prevPatient").onclick = () => stepPatient(-1);
 document.getElementById("nextPatient").onclick = () => stepPatient(1);
 document.getElementById("allPatientsBtn").onclick = openRoster;
