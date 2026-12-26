@@ -51,15 +51,74 @@
     max-width: 560px; margin: 0 auto; min-height: 100dvh;
     padding: 0 calc(18px + var(--safe-r)) calc(104px + var(--safe-b)) calc(18px + var(--safe-l));
   }
-  header.top {
+  .chrome {
     position: sticky; top: 0; z-index: 12;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    margin: 0 calc(-18px - var(--safe-r)) 16px calc(-18px - var(--safe-l));
-    padding: calc(12px + var(--safe-t)) calc(18px + var(--safe-r)) 12px calc(18px + var(--safe-l));
-    background: rgba(243, 238, 228, 0.92);
+    margin: 0 calc(-18px - var(--safe-r)) 14px calc(-18px - var(--safe-l));
+    background: rgba(243, 238, 228, 0.94);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
   }
+  header.top {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    padding: calc(12px + var(--safe-t)) calc(18px + var(--safe-r)) 10px calc(18px + var(--safe-l));
+  }
+  .patient-bar {
+    padding: 0 calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l));
+  }
+  .pround {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center;
+    margin-bottom: 8px;
+  }
+  .pnav, .proster, .ppill, .padd {
+    border-radius: 999px; min-height: 44px; font-weight: 700; font-size: 13px;
+  }
+  .pnav {
+    background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
+    padding: 0 12px; min-width: 84px;
+  }
+  .pnav:disabled { opacity: .38; }
+  .proster {
+    background: var(--olive); color: #f7f1e6; border: 0; padding: 0 14px;
+  }
+  .ppills {
+    display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding: 2px 2px 4px;
+  }
+  .ppills::-webkit-scrollbar { display: none; }
+  .ppill, .padd {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
+    padding: 6px 12px; min-width: 92px; text-align: left;
+  }
+  .ppill .plabel { font-size: 13px; font-weight: 750; letter-spacing: -0.01em; white-space: nowrap; }
+  .ppill .pstat { font-size: 11px; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  .ppill.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
+  .ppill.on .pstat { color: rgba(247, 241, 230, 0.78); }
+  .ppill.due { border-color: rgba(176, 137, 72, 0.55); background: var(--champagne-dim); color: #7a4e16; }
+  .ppill.due .pstat { color: #8a6230; }
+  .ppill.on.due { box-shadow: 0 0 0 2px var(--champagne); }
+  .padd {
+    align-items: center; justify-content: center; min-width: 44px; padding: 0 14px;
+    background: transparent; color: var(--olive); border-style: dashed;
+  }
+  .roster-search { margin: 0 0 12px; }
+  .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .roster-card {
+    text-align: left; background: var(--paper); border: 1px solid var(--line-strong);
+    border-radius: 16px; padding: 12px; min-height: 108px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .roster-card .rroom {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--champagne); font-weight: 750;
+  }
+  .roster-card .rname { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.15; }
+  .roster-card .rmeta { color: var(--muted); font-size: 12px; margin-top: auto; }
+  .roster-card.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
+  .roster-card.on .rroom, .roster-card.on .rmeta { color: rgba(247, 241, 230, 0.8); }
+  .roster-card.due { border-color: rgba(176, 137, 72, 0.55); background: var(--champagne-dim); }
+  .roster-card.due .rname, .roster-card.due .rmeta { color: #7a4e16; }
+  .roster-card.on.due { background: var(--olive); color: #f7f1e6; box-shadow: 0 0 0 2px var(--champagne); }
+  .roster-card.on.due .rroom, .roster-card.on.due .rname, .roster-card.on.due .rmeta { color: #f7f1e6; }
   .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--champagne); font-weight: 700; }
   h1 { font-family: var(--serif); font-size: 30px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -0.03em; }
@@ -193,8 +252,11 @@
   .checkline input { width: 22px; min-height: 22px; }
   @media (min-width: 800px) {
     .app { max-width: 880px; padding-left: 28px; padding-right: 28px; }
-    header.top { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+    .chrome { margin-left: -28px; margin-right: -28px; }
+    header.top { padding-left: 28px; padding-right: 28px; }
+    .patient-bar { padding-left: 28px; padding-right: 28px; }
     nav.tabs, .panel { width: min(880px, 100%); }
+    .roster-grid { grid-template-columns: repeat(3, 1fr); }
     .grid6 { grid-template-columns: repeat(6, 1fr); }
     .vboard { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
     .vtile.wide { grid-column: span 1; }
@@ -206,7 +268,7 @@
   }
   @media print {
     body { background: white; }
-    nav.tabs, header.top, .actions, .install { display: none !important; }
+    nav.tabs, header.top, .patient-bar, .chrome, .actions, .install { display: none !important; }
     .app { padding: 0; max-width: none; }
     .report { border: 0; }
   }
@@ -214,18 +276,28 @@
 </head>
 <body>
 <div class="app">
-  <header class="top">
-    <div class="brand">
-      <div class="eyebrow">Shift charting</div>
-      <h1>Daily Log</h1>
-      <div class="sub" id="clock"></div>
-      <div class="sub" id="planLine"></div>
+  <div class="chrome">
+    <header class="top">
+      <div class="brand">
+        <div class="eyebrow">Shift charting</div>
+        <h1>Daily Log</h1>
+        <div class="sub" id="clock"></div>
+        <div class="sub" id="planLine"></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
+        <button class="icon-btn" id="addPatientBtn">+ Patient</button>
+      </div>
+    </header>
+    <div class="patient-bar" id="patientBar">
+      <div class="pround">
+        <button class="pnav" id="prevPatient" type="button">‹ Prev</button>
+        <button class="proster" id="allPatientsBtn" type="button">All (1)</button>
+        <button class="pnav" id="nextPatient" type="button">Next ›</button>
+      </div>
+      <div class="ppills" id="patientPills"></div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
-      <button class="icon-btn" id="addPatientBtn">+ Patient</button>
-    </div>
-  </header>
+  </div>
   <div class="install" id="installHint">Open this page in Safari, tap Share, then Add to Home Screen. A file from Files cannot be added.</div>
 
   <section id="view-log"></section>
@@ -252,6 +324,9 @@ const TRIAL_DAYS = 14;
 const I18N = {
   en: {
     charting: "Shift charting", addPatient: "+ Patient", log: "Log", timeline: "Timeline", report: "Report", more: "More",
+    prevPatient: "‹ Prev", nextPatient: "Next ›", allPatients: "All", dueNow: "Due", noChecks: "No checks yet",
+    checksOf: "checks", justNow: "just now", minAgo: "m ago", hrAgo: "h ago", searchPatients: "Search room or name",
+    roundHint: "Gold means not checked in 2+ hours",
     install: "Open this page in Safari, tap Share, then Add to Home Screen. A file from Files cannot be added.",
     vitals: "Vitals", vitalsSub: "BP and all", meds: "Meds", medsSub: "Given / held", intake: "Intake", intakeSub: "Meal + mL",
     urine: "Urine", urineSub: "Void / Foley", stool: "Stool", stoolSub: "BM log", move: "Movement", moveSub: "Turns / walk",
@@ -272,6 +347,9 @@ const I18N = {
   },
   es: {
     charting: "Registro del turno", addPatient: "+ Paciente", log: "Registro", timeline: "Historial", report: "Reporte", more: "Más",
+    prevPatient: "‹ Ant.", nextPatient: "Sig. ›", allPatients: "Todos", dueNow: "Toca", noChecks: "Sin revisar",
+    checksOf: "revisiones", justNow: "ahora", minAgo: " min", hrAgo: " h", searchPatients: "Buscar cuarto o nombre",
+    roundHint: "Dorado: sin revisar en 2+ horas",
     install: "Abra esta página en Safari, toque Compartir y luego Agregar a pantalla de inicio. Un archivo de Archivos no se puede agregar.",
     vitals: "Signos vitales", vitalsSub: "PA y todo", meds: "Medicamentos", medsSub: "Dado / retenido", intake: "Ingesta", intakeSub: "Comida + mL",
     urine: "Orina", urineSub: "Micción / sonda", stool: "Heces", stoolSub: "Evacuación", move: "Movimiento", moveSub: "Cambios / marcha",
@@ -375,6 +453,165 @@ function paywallHtml() {
   </article>`;
 }
 function active() { return state.patients.find(p => p.id === state.activeId) || state.patients[0]; }
+
+const CHECK_GOAL = 6;
+const DUE_MS = 2 * 60 * 60 * 1000;
+const CHECK_GAP_MS = 30 * 60 * 1000;
+let rosterQuery = "";
+let scrollPillAfterRender = false;
+
+function firstName(name) {
+  const raw = String(name || "").trim();
+  if (!raw) return "—";
+  if (raw.includes(",")) return raw.split(",")[1].trim().split(/\s+/)[0] || raw;
+  return raw.split(/\s+/)[0];
+}
+function roomSortValue(room) {
+  const s = String(room || "").trim();
+  const m = s.match(/^(\d+)\s*([A-Za-z].*)?$/);
+  if (m) return [0, Number(m[1]), String(m[2] || "").toUpperCase(), s.toLowerCase()];
+  return [1, 0, "", s.toLowerCase() || "zzz"];
+}
+function patientsInRoundOrder() {
+  return state.patients.slice().sort((a, b) => {
+    const ka = roomSortValue(a.room), kb = roomSortValue(b.room);
+    for (let i = 0; i < ka.length; i++) {
+      if (ka[i] < kb[i]) return -1;
+      if (ka[i] > kb[i]) return 1;
+    }
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  });
+}
+function lastLoggedAt(pid) {
+  let latest = "";
+  entriesFor(pid).forEach((e) => {
+    if (!latest || new Date(e.at) > new Date(latest)) latest = e.at;
+  });
+  return latest;
+}
+function todayCheckCount(pid) {
+  const times = todayEntries(pid).map(e => new Date(e.at).getTime()).filter(n => Number.isFinite(n)).sort((a, b) => a - b);
+  let checks = 0, prev = 0;
+  times.forEach((t) => {
+    if (!prev || t - prev > CHECK_GAP_MS) checks += 1;
+    prev = t;
+  });
+  return checks;
+}
+function isDue(pid) {
+  const at = lastLoggedAt(pid);
+  if (!at) return true;
+  return Date.now() - new Date(at).getTime() >= DUE_MS;
+}
+function agoLabel(iso) {
+  if (!iso) return tr("noChecks");
+  const ms = Date.now() - new Date(iso).getTime();
+  if (!Number.isFinite(ms) || ms < 45000) return tr("justNow");
+  const mins = Math.round(ms / 60000);
+  if (mins < 60) return `${mins}${tr("minAgo")}`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}${tr("hrAgo")}`;
+  return fmtDateTime(iso);
+}
+function pillLabel(p) {
+  const room = p.room || tr("noRoom");
+  return `${room} · ${firstName(p.name)}`;
+}
+function checkLabel(pid) {
+  return `${todayCheckCount(pid)}/${CHECK_GOAL} ${tr("checksOf")}`;
+}
+function selectPatient(id, opts = {}) {
+  if (!id) return;
+  state.activeId = id;
+  save();
+  scrollPillAfterRender = true;
+  if (opts.close) closeSheet();
+  render();
+}
+function stepPatient(dir) {
+  const list = patientsInRoundOrder();
+  if (list.length < 2) return;
+  const idx = Math.max(0, list.findIndex(p => p.id === state.activeId));
+  const next = list[(idx + dir + list.length) % list.length];
+  selectPatient(next.id);
+}
+function scrollActivePillIntoView() {
+  const pill = document.querySelector("#patientPills .ppill.on");
+  if (pill) pill.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+}
+function renderPatientBar() {
+  const bar = document.getElementById("patientBar");
+  const view = document.querySelector("nav.tabs button.on")?.dataset.view || "log";
+  const show = canUse() && (view === "log" || view === "timeline" || view === "report") && state.patients.length;
+  bar.classList.toggle("hide", !show);
+  if (!show) return;
+  const list = patientsInRoundOrder();
+  const many = list.length > 1;
+  document.getElementById("prevPatient").textContent = tr("prevPatient");
+  document.getElementById("nextPatient").textContent = tr("nextPatient");
+  document.getElementById("prevPatient").disabled = !many;
+  document.getElementById("nextPatient").disabled = !many;
+  document.getElementById("allPatientsBtn").textContent = `${tr("allPatients")} (${list.length})`;
+  document.getElementById("patientPills").innerHTML = list.map(p => {
+    const due = isDue(p.id);
+    const on = p.id === state.activeId;
+    return `<button type="button" class="ppill${on ? " on" : ""}${due ? " due" : ""}" data-pid="${esc(p.id)}" aria-pressed="${on}">
+      <span class="plabel">${esc(pillLabel(p))}</span>
+      <span class="pstat">${esc(checkLabel(p.id))} · ${esc(agoLabel(lastLoggedAt(p.id)))}</span>
+    </button>`;
+  }).join("") + `<button type="button" class="padd" id="barAddPatient">${esc(tr("addPatient"))}</button>`;
+  document.querySelectorAll("#patientPills [data-pid]").forEach(btn => {
+    btn.onclick = () => selectPatient(btn.dataset.pid);
+  });
+  document.getElementById("barAddPatient").onclick = () => patientForm();
+  if (scrollPillAfterRender) {
+    scrollPillAfterRender = false;
+    requestAnimationFrame(scrollActivePillIntoView);
+  }
+}
+function rosterCards(query) {
+  const q = String(query || "").trim().toLowerCase();
+  return patientsInRoundOrder().filter(p => {
+    if (!q) return true;
+    return `${p.room || ""} ${p.name || ""}`.toLowerCase().includes(q);
+  });
+}
+function rosterGridHtml(query) {
+  const cards = rosterCards(query);
+  if (!cards.length) return `<div class="empty">${tr("empty")}</div>`;
+  return `<div class="roster-grid">${cards.map(p => {
+    const due = isDue(p.id);
+    const on = p.id === state.activeId;
+    return `<button type="button" class="roster-card${on ? " on" : ""}${due ? " due" : ""}" data-jump="${esc(p.id)}">
+      <div class="rroom">${esc(p.room || tr("noRoom"))}${due ? " · " + tr("dueNow") : ""}</div>
+      <div class="rname">${esc(p.name)}</div>
+      <div class="rmeta">${esc(agoLabel(lastLoggedAt(p.id)))} · ${esc(checkLabel(p.id))}</div>
+    </button>`;
+  }).join("")}</div>`;
+}
+function bindRosterSheet() {
+  const search = document.getElementById("rosterSearch");
+  const grid = document.getElementById("rosterGrid");
+  const paint = () => {
+    grid.innerHTML = rosterGridHtml(search.value);
+    grid.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.onclick = () => selectPatient(btn.dataset.jump, { close: true });
+    });
+  };
+  search.oninput = () => { rosterQuery = search.value; paint(); };
+  paint();
+  document.getElementById("cancel").onclick = closeSheet;
+  document.getElementById("newP").onclick = () => patientForm();
+}
+function openRoster() {
+  openSheet(`<h3>${tr("patients")}</h3>
+    <p class="tiny" style="margin-top:-6px">${tr("roundHint")}</p>
+    <input class="search roster-search" id="rosterSearch" type="search" placeholder="${esc(tr("searchPatients"))}" value="${esc(rosterQuery)}" />
+    <div id="rosterGrid"></div>
+    <button class="primary" id="newP" style="width:100%;margin-top:12px">${tr("addPatientBtn")}</button>
+    <button class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("close")}</button>`);
+  bindRosterSheet();
+}
 
 function fmtTime(iso) {
   const d = new Date(iso);
@@ -497,6 +734,7 @@ function patientForm(p = {}) {
       const id = uid();
       state.patients.push({ id, ...data });
       state.activeId = id;
+      scrollPillAfterRender = true;
     }
     save(); closeSheet(); render();
   };
@@ -960,7 +1198,7 @@ function renderLog() {
     <div class="section-title"><h2>${tr("latest")}</h2><span>${tr("editHint")}</span></div>
     <div class="feed" id="feed"></div>
   `;
-  document.getElementById("switchBtn").onclick = switcher;
+  document.getElementById("switchBtn").onclick = openRoster;
   document.getElementById("noteBtn").onclick = () => noteForm();
   document.querySelectorAll("[data-form]").forEach(btn => {
     btn.onclick = () => ({vital:vitalForm, med:medForm, food:foodForm, urine:urineForm, stool:stoolForm, move:moveForm}[btn.dataset.form])();
@@ -980,15 +1218,7 @@ function entryHtml(e) {
   </button>`;
 }
 
-function switcher() {
-  const cards = state.patients.map(p => `<button class="list-btn" data-id="${p.id}"><b>${esc(p.name)}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${esc(p.allergies || "")}</div></button>`).join("");
-  openSheet(`<h3>${tr("patients")}</h3>${cards}<button class="primary" id="newP" style="width:100%;margin-top:8px">${tr("addPatientBtn")}</button><button class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("close")}</button>`);
-  document.getElementById("cancel").onclick = closeSheet;
-  document.getElementById("newP").onclick = () => patientForm();
-  document.querySelectorAll("#panel [data-id]").forEach(b => b.onclick = () => {
-    state.activeId = b.dataset.id; save(); closeSheet(); render();
-  });
-}
+function switcher() { openRoster(); }
 
 function timelineList() {
   const p = active();
@@ -1146,6 +1376,7 @@ function render() {
   });
   const view = document.querySelector("nav.tabs button.on")?.dataset.view || "log";
   ["log","timeline","report","more"].forEach(v => document.getElementById("view-" + v).classList.toggle("hide", v !== view));
+  renderPatientBar();
   if (view === "log") renderLog();
   if (view === "timeline") renderTimeline();
   if (view === "report") renderReport();
@@ -1158,9 +1389,15 @@ document.querySelectorAll("nav.tabs button").forEach(btn => btn.onclick = () => 
   render();
 });
 document.getElementById("addPatientBtn").onclick = () => patientForm();
+document.getElementById("prevPatient").onclick = () => stepPatient(-1);
+document.getElementById("nextPatient").onclick = () => stepPatient(1);
+document.getElementById("allPatientsBtn").onclick = openRoster;
 document.getElementById("langBtn").onclick = () => { state.lang = state.lang === "es" ? "en" : "es"; save(); render(); };
 render();
-setInterval(() => { document.getElementById("clock").textContent = new Date().toLocaleString([], { weekday:"short", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", hour12: !state.hour24 }); }, 30000);
+setInterval(() => {
+  document.getElementById("clock").textContent = new Date().toLocaleString([], { weekday:"short", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", hour12: !state.hour24 });
+  renderPatientBar();
+}, 30000);
 if (window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) {
   document.getElementById("installHint").style.display = "none";
 } else if (location.protocol === "https:" || location.protocol === "http:") {
