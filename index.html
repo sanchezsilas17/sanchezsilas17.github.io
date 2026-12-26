@@ -159,6 +159,7 @@
   }
   .handle { width: 42px; height: 5px; border-radius: 99px; background: rgba(36,48,43,.16); margin: 4px auto 10px; }
   .panel h3 { margin: 4px 0 12px; font-family: var(--serif); font-size: 26px; font-weight: 600; }
+  .field { min-width: 0; }
   label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; font-weight: 650; }
   input, select, textarea {
     width: 100%; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 14px;
@@ -181,7 +182,7 @@
   .hide { display: none !important; }
   .tiny { font-size: 12px; color: var(--faint); margin-top: 10px; line-height: 1.45; }
   .install { display: none; background: var(--champagne-dim); color: #6d5224; border-radius: 16px; padding: 12px; font-size: 13px; margin: 12px 0; line-height: 1.4; }
-  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
   .filters button {
     flex: 0 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
     min-height: 40px; padding: 0 12px; color: var(--muted); font-size: 13px; font-weight: 650;
@@ -414,7 +415,7 @@ function openSheet(html) {
 function closeSheet() { document.getElementById("sheet").classList.remove("open"); }
 document.getElementById("sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
 
-function field(label, html) { return `<label>${label}</label>${html}`; }
+function field(label, html) { return `<div class="field"><label>${label}</label>${html}</div>`; }
 function input(name, val = "", opts = {}) {
   const type = opts.type || "text";
   const ph = opts.placeholder ? ` placeholder="${opts.placeholder}"` : "";
