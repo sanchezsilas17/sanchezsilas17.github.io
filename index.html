@@ -11,6 +11,7 @@
 <meta name="color-scheme" content="light" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" href="icon-180.png" />
 <title>CNA Daily Log</title>
 <style>
   :root {
@@ -273,6 +274,72 @@
   .audit-entry { display: grid; grid-template-columns: 64px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; }
   .audit-entry .when { color: var(--faint); font-variant-numeric: tabular-nums; }
   .icon-btn.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
+  .qe-card {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7f1e6 100%);
+    border: 1px solid var(--line); border-radius: 24px; padding: 16px 16px 18px;
+    box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .qe-who { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 4px; }
+  .qe-who .pname { font-size: 22px; }
+  .qe-block { margin-top: 14px; }
+  .qe-block h3 {
+    margin: 0 0 8px; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .qe-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qe-pct { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .qe-pct .qe-pill { padding: 0 6px; min-width: 0; }
+  .qe-pill, .qe-fluid {
+    min-height: 48px; padding: 0 14px; border-radius: 999px; font-weight: 750; font-size: 14px;
+    background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
+  }
+  .qe-pill.on { background: var(--olive); color: #f7f1e6; border-color: var(--olive); }
+  .qe-fluid { background: var(--champagne-dim); border-color: rgba(176,137,72,.35); color: #7a4e16; }
+  .qe-fluid:active, .qe-pill:active { transform: scale(0.98); }
+  .qe-ml {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 650;
+  }
+  .qe-ml b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qe-ml button {
+    background: transparent; border: 0; color: var(--olive); font-weight: 750; min-height: 36px; padding: 0 4px;
+  }
+  .qe-vitals-toggle {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    min-height: 48px; padding: 0 14px; font-weight: 750;
+  }
+  .qe-vitals-toggle span { color: var(--faint); font-size: 12px; font-weight: 650; }
+  .qe-vitals { margin-top: 8px; }
+  .qe-vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qe-vgrid .qe-bp { grid-column: 1 / -1; }
+  .qe-vgrid .field label { margin-top: 0; }
+  .qe-copy {
+    width: 100%; margin-top: 8px; background: var(--paper); border: 1px solid var(--line-strong);
+    border-radius: 14px; min-height: 44px; font-weight: 750; color: var(--olive);
+  }
+  .qe-note { margin-top: 14px; }
+  .qe-note input { min-height: 48px; }
+  body.quick-log .app { padding-bottom: calc(196px + var(--safe-b)); }
+  .qe-actions {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(70px + var(--safe-b)); z-index: 11;
+    width: min(532px, calc(100% - 28px));
+    display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px;
+    margin: 0; padding: 8px; border-radius: 18px;
+    background: rgba(250, 246, 238, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .qe-actions .ghost, .qe-actions .primary { min-height: 52px; width: 100%; }
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%) translateY(12px);
+    bottom: calc(148px + var(--safe-b)); z-index: 30;
+    max-width: min(520px, calc(100% - 28px));
+    background: var(--olive); color: #f7f1e6; border-radius: 18px;
+    padding: 12px 18px; font-weight: 750; font-size: 14px; line-height: 1.3; text-align: center;
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (min-width: 800px) {
     .app { max-width: 880px; padding-left: 28px; padding-right: 28px; }
     .chrome { margin-left: -28px; margin-right: -28px; }
@@ -285,13 +352,18 @@
     .vtile.wide { grid-column: span 1; }
     .stats { grid-template-columns: repeat(4, 1fr); }
     h1 { font-size: 34px; }
+    .qe-vgrid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
+    .qe-vgrid .qe-bp { grid-column: auto; }
+    body.quick-log .app { padding-bottom: calc(204px + var(--safe-b)); }
+    .qe-actions { width: min(852px, calc(100% - 40px)); bottom: calc(74px + var(--safe-b)); }
+    .toast { max-width: min(640px, calc(100% - 40px)); }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
   @media print {
     body { background: white; }
-    nav.tabs, header.top, .patient-bar, .chrome, .actions, .install, .seg, .tiny { display: none !important; }
+    nav.tabs, header.top, .patient-bar, .chrome, .actions, .install, .seg, .tiny, .qe-actions, .toast { display: none !important; }
     .app { padding: 0; max-width: none; }
     .report { border: 0; }
     .audit-card { break-inside: avoid; box-shadow: none; }
@@ -338,6 +410,8 @@
   <button data-view="more"></button>
 </nav>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <div class="sheet" id="sheet">
   <div class="panel" id="panel"></div>
 </div>
@@ -376,7 +450,19 @@ const I18N = {
     copied: "Copied", endOfShift: "End of shift", noHistory: "No history yet.", confirmDelete: "Delete this entry?", confirmDeletePatient: "Delete this patient and their log entries on this device?",
     hour24: "24-hour time", lastVitals: "Last vitals", notCharted: "Not charted", noMeal: "No meal logged", entries: "entries", noBm: "No BM logged", lastBm: "Last BM",
     saveVitals: "Save vitals", saveMed: "Save med", saveIntake: "Save intake", saveUrine: "Save urine", saveStool: "Save stool", saveMove: "Save movement", saveNote: "Save note",
-    medicationLog: "Medication log", foodFluids: "Food & fluids", shiftNote: "Shift note", addPatientBtn: "Add patient", tapEdit: "tap to edit"
+    medicationLog: "Medication log", foodFluids: "Food & fluids", shiftNote: "Shift note", addPatientBtn: "Add patient", tapEdit: "tap to edit",
+    standardMode: "Standard", quickEntry: "Quick Entry",
+    mealsIntake: "Meals & Intake", pctEaten: "% eaten", fluids: "Fluids", thisCheck: "this check", clearMl: "Clear",
+    outputUrineStool: "Output (Urine & Stool)",
+    voided: "Void", incontinent: "Incontinent", foley: "Foley", bmSm: "BM Sm", bmMed: "BM Med", bmLg: "BM Lg",
+    roundsTurns: "Rounds, Turns & Safety",
+    turnedL: "Turned L", turnedR: "Turned R", supine: "Supine", chair: "Chair", walked: "Walked",
+    callLight: "Call light / rails OK", skinIntact: "Skin intact",
+    quickVitals: "Quick Vitals", copyLastVitals: "Copy last vitals", noPriorVitals: "No prior vitals",
+    hr: "HR", spo2: "SpO2", quickNote: "Quick Note", quickNotePh: "Dictation or short note",
+    saveCheck: "Save check", saveNextRoom: "Save & Next Room →",
+    savedStay: "Saved", savedNext: "Saved", needQuickItem: "Tap at least one item to save this check.",
+    fluidsOnly: "Fluids"
   },
   es: {
     charting: "Registro del turno", addPatient: "+ Paciente", log: "Registro", timeline: "Historial", report: "Reporte", more: "Más",
@@ -407,7 +493,19 @@ const I18N = {
     copied: "Copiado", endOfShift: "Fin del turno", noHistory: "Aún no hay historial.", confirmDelete: "¿Borrar esta nota?", confirmDeletePatient: "¿Borrar este paciente y sus notas en este teléfono?",
     hour24: "Hora de 24 horas", lastVitals: "Últimos signos", notCharted: "Sin anotar", noMeal: "Sin comida anotada", entries: "notas", noBm: "Sin evacuación", lastBm: "Última evacuación",
     saveVitals: "Guardar signos", saveMed: "Guardar medicamento", saveIntake: "Guardar ingesta", saveUrine: "Guardar orina", saveStool: "Guardar heces", saveMove: "Guardar movimiento", saveNote: "Guardar nota",
-    medicationLog: "Medicamentos", foodFluids: "Comida y líquidos", shiftNote: "Nota del turno", addPatientBtn: "Agregar paciente", tapEdit: "toque para editar"
+    medicationLog: "Medicamentos", foodFluids: "Comida y líquidos", shiftNote: "Nota del turno", addPatientBtn: "Agregar paciente", tapEdit: "toque para editar",
+    standardMode: "Estándar", quickEntry: "Entrada rápida",
+    mealsIntake: "Comidas e ingesta", pctEaten: "% comido", fluids: "Líquidos", thisCheck: "en esta revisión", clearMl: "Borrar",
+    outputUrineStool: "Eliminación (orina y heces)",
+    voided: "Micción", incontinent: "Incontinente", foley: "Sonda", bmSm: "Evac. peq.", bmMed: "Evac. med.", bmLg: "Evac. gde.",
+    roundsTurns: "Rondas, cambios y seguridad",
+    turnedL: "Lado izq.", turnedR: "Lado der.", supine: "Boca arriba", chair: "Sillón", walked: "Caminó",
+    callLight: "Timbre / barandas OK", skinIntact: "Piel intacta",
+    quickVitals: "Signos rápidos", copyLastVitals: "Copiar últimos signos", noPriorVitals: "Sin signos previos",
+    hr: "FC", spo2: "SpO2", quickNote: "Nota rápida", quickNotePh: "Dictado o nota corta",
+    saveCheck: "Guardar revisión", saveNextRoom: "Guardar y siguiente →",
+    savedStay: "Guardado", savedNext: "Guardado", needQuickItem: "Toque al menos un dato para guardar esta revisión.",
+    fluidsOnly: "Líquidos"
   }
 };
 const ICONS = {
@@ -443,7 +541,8 @@ const defaultState = () => ({
   activeId: "demo",
   hour24: true,
   lang: "en",
-  privacyInitials: false
+  privacyInitials: false,
+  logMode: "standard"
 });
 
 let state = load();
@@ -453,7 +552,9 @@ function load() {
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     if (!parsed.patients?.length) return defaultState();
-    return Object.assign(defaultState(), parsed);
+    const loaded = Object.assign(defaultState(), parsed);
+    if (loaded.logMode !== "quick") loaded.logMode = "standard";
+    return loaded;
   } catch { return defaultState(); }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1158,6 +1259,7 @@ function noteForm(entry) {
 
 function describe(e) {
   const d = e.data || {};
+  const join = (bits) => bits.filter(Boolean).join(" · ");
   if (e.type === "vital") {
     const bits = [];
     if (d.temp) bits.push(`${d.temp}°F ${d.tempMethod || ""}`.trim());
@@ -1165,7 +1267,7 @@ function describe(e) {
     if (d.resp) bits.push(`R ${d.resp}`);
     if (d.sys) bits.push(`BP ${d.sys}/${d.dia || "?"}`);
     if (d.o2) bits.push(`SpO2 ${d.o2}%`);
-    if (d.pain) bits.push(`Pain ${d.pain}`);
+    if (d.pain !== undefined && d.pain !== "") bits.push(`Pain ${d.pain}`);
     if (d.glucose) bits.push(`BG ${d.glucose}`);
     if (d.weight) bits.push(`Wt ${d.weight} lb`);
     return bits.join(" · ") + (d.note ? ` — ${d.note}` : "");
@@ -1173,11 +1275,11 @@ function describe(e) {
   if (e.type === "med") return `${d.name} ${d.dose || ""} ${d.route || ""} · ${d.status || ""}${d.note ? " — " + d.note : ""}`.trim();
   if (e.type === "intake") {
     const pct = d.pct ? (/^\d+$/.test(d.pct) ? `${d.pct}%` : d.pct) : "";
-    return `${d.meal || "Intake"} ${pct}${d.ml ? ` · ${d.ml} mL ${d.fluid || ""}` : ""} · ${d.assist || ""}${d.note ? " — " + d.note : ""}`;
+    return join([`${d.meal || "Intake"}${pct ? " " + pct : ""}`.trim(), d.ml ? `${d.ml} mL ${d.fluid || ""}`.trim() : "", d.assist || ""]) + (d.note ? ` — ${d.note}` : "");
   }
-  if (e.type === "urine") return `${d.ml ? d.ml + " mL · " : ""}${d.method || ""} · ${d.continent || ""} · ${d.color || ""}${d.note ? " — " + d.note : ""}`;
-  if (e.type === "stool") return `${d.amount || ""} · ${d.consistency || ""} · ${d.color || ""} · ${d.continent || ""}${d.note ? " — " + d.note : ""}`;
-  if (e.type === "move") return `${d.activity || ""} ${d.position || ""} · ${d.assist || ""}${d.device ? " · " + d.device : ""}${d.distance ? " · " + d.distance : ""}${d.note ? " — " + d.note : ""}`;
+  if (e.type === "urine") return join([d.ml ? d.ml + " mL" : "", d.method || "", d.continent || "", d.color || ""]) + (d.note ? ` — ${d.note}` : "");
+  if (e.type === "stool") return join([d.amount || "", d.consistency || "", d.color || "", d.continent || ""]) + (d.note ? ` — ${d.note}` : "");
+  if (e.type === "move") return join([`${d.activity || ""} ${d.position || ""}`.trim(), d.assist || "", d.device || "", d.distance || ""]) + (d.note ? ` — ${d.note}` : "");
   return d.note || "";
 }
 
@@ -1198,6 +1300,285 @@ function bindFeed(root) {
   root.querySelectorAll("[data-id]").forEach(el => el.onclick = () => openEntry(el.dataset.id));
 }
 
+function logMode() {
+  return state.logMode === "quick" ? "quick" : "standard";
+}
+function modeSwitchHtml() {
+  const mode = logMode();
+  return `<div class="seg" id="logModeSwitch" role="tablist" aria-label="${esc(tr("quickEntry"))}">
+    <button type="button" data-mode="standard" class="${mode === "standard" ? "on" : ""}">${tr("standardMode")}</button>
+    <button type="button" data-mode="quick" class="${mode === "quick" ? "on" : ""}">${tr("quickEntry")}</button>
+  </div>`;
+}
+function bindModeSwitch() {
+  document.querySelectorAll("#logModeSwitch [data-mode]").forEach(btn => {
+    btn.onclick = () => {
+      state.logMode = btn.dataset.mode === "quick" ? "quick" : "standard";
+      save();
+      render();
+    };
+  });
+}
+
+let qeDraft = null;
+let toastTimer = 0;
+function emptyQeDraft(pid) {
+  return {
+    pid: pid || "",
+    pct: "",
+    ml: 0,
+    output: {},
+    rounds: {},
+    sys: "", dia: "", pulse: "", temp: "", o2: "", pain: "",
+    note: "",
+    vitalsOpen: true
+  };
+}
+function ensureQeDraft() {
+  const pid = active()?.id || "";
+  if (!qeDraft || qeDraft.pid !== pid) qeDraft = emptyQeDraft(pid);
+  return qeDraft;
+}
+function mealForNow() {
+  const h = new Date().getHours();
+  if (h < 10) return "Breakfast";
+  if (h < 14) return "Lunch";
+  if (h < 17) return "Snack";
+  if (h < 21) return "Dinner";
+  return "HS snack";
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function qeHasContent(d) {
+  if (!d) return false;
+  if (d.pct || d.ml) return true;
+  if (Object.values(d.output).some(Boolean) || Object.values(d.rounds).some(Boolean)) return true;
+  if ([d.sys, d.dia, d.pulse, d.temp, d.o2, d.pain].some(v => String(v || "").trim())) return true;
+  return !!String(d.note || "").trim();
+}
+function qePill(group, key, label, on) {
+  return `<button type="button" class="qe-pill${on ? " on" : ""}" data-qe="${esc(group)}" data-key="${esc(key)}" aria-pressed="${on ? "true" : "false"}">${esc(label)}</button>`;
+}
+function quickEntryHtml(p) {
+  const d = ensureQeDraft();
+  const vit = lastOf("vital");
+  const flags = vit ? vitalFlags(vit.data) : [];
+  return `
+    ${modeSwitchHtml()}
+    <article class="qe-card" id="quickEntryCard">
+      <div class="qe-who">
+        <div>
+          <div class="pname">${esc(displayName(p.name))}</div>
+          <div class="sub">${esc(p.diet || tr("dietMissing"))} · ${esc(checkLabel(p.id))} · ${esc(agoLabel(lastLoggedAt(p.id)))}</div>
+        </div>
+        <button class="room" id="switchBtn">${esc(p.room || tr("noRoom"))}</button>
+      </div>
+      ${p.allergies ? `<div class="meta"><span class="chip warn">${tr("allergies")}: ${esc(p.allergies)}</span>${p.precautions ? `<span class="chip warn">${esc(p.precautions)}</span>` : ""}</div>` : (p.precautions ? `<div class="meta"><span class="chip warn">${esc(p.precautions)}</span></div>` : "")}
+      ${flags.length ? `<div class="flags">${flags.map(f => `<div class="flag">${esc(f)}</div>`).join("")}</div>` : ""}
+      <div class="qe-block">
+        <h3>${tr("mealsIntake")}</h3>
+        <div class="qe-pct">
+          ${["0","25","50","75","100"].map(pct => qePill("pct", pct, pct + "%", d.pct === pct)).join("")}
+        </div>
+        <div class="qe-pills" style="margin-top:8px">
+          <button type="button" class="qe-fluid" data-ml="120">+120 mL</button>
+          <button type="button" class="qe-fluid" data-ml="240">+240 mL</button>
+          <button type="button" class="qe-fluid" data-ml="360">+360 mL</button>
+        </div>
+        <div class="qe-ml"><span>${tr("fluids")}: <b id="qeMlTotal">${d.ml}</b> mL ${tr("thisCheck")}</span>${d.ml ? `<button type="button" id="qeClearMl">${tr("clearMl")}</button>` : ""}</div>
+      </div>
+      <div class="qe-block">
+        <h3>${tr("outputUrineStool")}</h3>
+        <div class="qe-pills">
+          ${qePill("output", "void", tr("voided"), d.output.void)}
+          ${qePill("output", "incontinent", tr("incontinent"), d.output.incontinent)}
+          ${qePill("output", "foley", tr("foley"), d.output.foley)}
+          ${qePill("output", "bmSm", tr("bmSm"), d.output.bmSm)}
+          ${qePill("output", "bmMed", tr("bmMed"), d.output.bmMed)}
+          ${qePill("output", "bmLg", tr("bmLg"), d.output.bmLg)}
+        </div>
+      </div>
+      <div class="qe-block">
+        <h3>${tr("roundsTurns")}</h3>
+        <div class="qe-pills">
+          ${qePill("rounds", "turnedL", tr("turnedL"), d.rounds.turnedL)}
+          ${qePill("rounds", "turnedR", tr("turnedR"), d.rounds.turnedR)}
+          ${qePill("rounds", "supine", tr("supine"), d.rounds.supine)}
+          ${qePill("rounds", "chair", tr("chair"), d.rounds.chair)}
+          ${qePill("rounds", "walked", tr("walked"), d.rounds.walked)}
+          ${qePill("rounds", "callLight", tr("callLight"), d.rounds.callLight)}
+          ${qePill("rounds", "skinIntact", tr("skinIntact"), d.rounds.skinIntact)}
+        </div>
+      </div>
+      <div class="qe-block">
+        <button type="button" class="qe-vitals-toggle" id="qeVitalsToggle" aria-expanded="${d.vitalsOpen ? "true" : "false"}">
+          <span>${tr("quickVitals")}</span>
+          <span>${d.vitalsOpen ? "▾" : "▸"} ${vit ? fmtTime(vit.at) : tr("notCharted")}</span>
+        </button>
+        <div class="qe-vitals${d.vitalsOpen ? "" : " hide"}" id="qeVitals">
+          <div class="qe-vgrid">
+            <div class="field qe-bp"><label>${tr("bp")}</label><div class="split"><input id="qeSys" inputmode="numeric" placeholder="120" value="${esc(d.sys)}" /><input id="qeDia" inputmode="numeric" placeholder="80" value="${esc(d.dia)}" /></div></div>
+            <div class="field"><label>${tr("hr")}</label><input id="qePulse" inputmode="numeric" placeholder="72" value="${esc(d.pulse)}" /></div>
+            <div class="field"><label>${tr("temp")}</label><input id="qeTemp" inputmode="decimal" placeholder="98.6" value="${esc(d.temp)}" /></div>
+            <div class="field"><label>${tr("spo2")}</label><input id="qeO2" inputmode="numeric" placeholder="97" value="${esc(d.o2)}" /></div>
+            <div class="field"><label>${tr("pain")}</label><input id="qePain" inputmode="numeric" placeholder="0" value="${esc(d.pain)}" /></div>
+          </div>
+          ${vit ? `<button type="button" class="qe-copy" id="qeCopyVitals">${tr("copyLastVitals")}</button>` : `<p class="tiny">${tr("noPriorVitals")}</p>`}
+        </div>
+      </div>
+      <div class="qe-note">
+        <label for="qeNote">${tr("quickNote")}</label>
+        <input id="qeNote" type="text" maxlength="180" placeholder="${esc(tr("quickNotePh"))}" value="${esc(d.note)}" autocomplete="off" />
+      </div>
+    </article>
+    <div class="qe-actions">
+      <button type="button" class="ghost" id="qeSave">${tr("saveCheck")}</button>
+      <button type="button" class="primary" id="qeSaveNext">${tr("saveNextRoom")}</button>
+    </div>`;
+}
+function readQeInputs() {
+  const d = ensureQeDraft();
+  const val = (id) => document.getElementById(id)?.value.trim() || "";
+  d.sys = val("qeSys");
+  d.dia = val("qeDia");
+  d.pulse = val("qePulse");
+  d.temp = val("qeTemp");
+  d.o2 = val("qeO2");
+  d.pain = val("qePain");
+  d.note = val("qeNote");
+  return d;
+}
+function paintQeMl() {
+  const d = ensureQeDraft();
+  const total = document.getElementById("qeMlTotal");
+  if (total) total.textContent = String(d.ml);
+  const row = total?.parentElement;
+  if (!row) return;
+  let clear = document.getElementById("qeClearMl");
+  if (d.ml && !clear) {
+    clear = document.createElement("button");
+    clear.type = "button";
+    clear.id = "qeClearMl";
+    clear.textContent = tr("clearMl");
+    clear.onclick = () => { d.ml = 0; paintQeMl(); };
+    row.appendChild(clear);
+  } else if (!d.ml && clear) {
+    clear.remove();
+  }
+}
+function bindQuickEntry() {
+  bindModeSwitch();
+  const d = ensureQeDraft();
+  document.getElementById("switchBtn").onclick = openRoster;
+  document.querySelectorAll("[data-qe]").forEach(btn => {
+    btn.onclick = () => {
+      const group = btn.dataset.qe;
+      const key = btn.dataset.key;
+      if (group === "pct") d.pct = d.pct === key ? "" : key;
+      else d[group][key] = !d[group][key];
+      renderLog();
+    };
+  });
+  document.querySelectorAll("[data-ml]").forEach(btn => {
+    btn.onclick = () => {
+      d.ml += Number(btn.dataset.ml) || 0;
+      paintQeMl();
+    };
+  });
+  const clearMl = document.getElementById("qeClearMl");
+  if (clearMl) clearMl.onclick = () => { d.ml = 0; paintQeMl(); };
+  document.getElementById("qeVitalsToggle").onclick = () => {
+    readQeInputs();
+    d.vitalsOpen = !d.vitalsOpen;
+    renderLog();
+  };
+  ["qeSys","qeDia","qePulse","qeTemp","qeO2","qePain","qeNote"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.oninput = () => readQeInputs();
+  });
+  const copyBtn = document.getElementById("qeCopyVitals");
+  if (copyBtn) copyBtn.onclick = () => {
+    const vit = lastOf("vital");
+    if (!vit) return;
+    d.sys = vit.data.sys || "";
+    d.dia = vit.data.dia || "";
+    d.pulse = vit.data.pulse || "";
+    d.temp = vit.data.temp || "";
+    d.o2 = vit.data.o2 || "";
+    d.pain = vit.data.pain || "";
+    d.vitalsOpen = true;
+    renderLog();
+  };
+  document.getElementById("qeSave").onclick = () => saveQuickCheck(false);
+  document.getElementById("qeSaveNext").onclick = () => saveQuickCheck(true);
+}
+function addQuickEntry(pid, type, data, at) {
+  state.entries.unshift({ id: uid(), patientId: pid, type, at, data: { ...data, at } });
+}
+function nextRoundPatient(fromId) {
+  const list = patientsInRoundOrder();
+  if (list.length < 2) return null;
+  const idx = Math.max(0, list.findIndex(p => p.id === fromId));
+  return list[(idx + 1) % list.length];
+}
+function saveQuickCheck(advance) {
+  const p = active();
+  const d = readQeInputs();
+  if (!p || !qeHasContent(d)) {
+    showToast(tr("needQuickItem"));
+    return;
+  }
+  const at = nowISO();
+  const pid = p.id;
+  if (d.pct || d.ml) {
+    addQuickEntry(pid, "intake", {
+      meal: d.pct ? mealForNow() : "Fluids",
+      pct: d.pct || "",
+      ml: d.ml ? String(d.ml) : "",
+      fluid: d.ml ? "Water" : "",
+      assist: "",
+      note: ""
+    }, at);
+  }
+  if (d.output.void) addQuickEntry(pid, "urine", { ml: "", count: "1 void", method: "Toilet", continent: "Continent", color: "Yellow", note: "" }, at);
+  if (d.output.incontinent) addQuickEntry(pid, "urine", { ml: "", count: "Incontinent x1", method: "Brief", continent: "Incontinent", color: "Yellow", note: "" }, at);
+  if (d.output.foley) addQuickEntry(pid, "urine", { ml: "", count: "Measured", method: "Foley", continent: "Catheter", color: "Yellow", note: "" }, at);
+  if (d.output.bmSm) addQuickEntry(pid, "stool", { amount: "Small", consistency: "Unknown", color: "Brown", continent: "Continent", note: "" }, at);
+  if (d.output.bmMed) addQuickEntry(pid, "stool", { amount: "Medium", consistency: "Unknown", color: "Brown", continent: "Continent", note: "" }, at);
+  if (d.output.bmLg) addQuickEntry(pid, "stool", { amount: "Large", consistency: "Unknown", color: "Brown", continent: "Continent", note: "" }, at);
+  if (d.rounds.turnedL) addQuickEntry(pid, "move", { activity: "Reposition", position: "Left side", assist: "", device: "", distance: "", note: "" }, at);
+  if (d.rounds.turnedR) addQuickEntry(pid, "move", { activity: "Reposition", position: "Right side", assist: "", device: "", distance: "", note: "" }, at);
+  if (d.rounds.supine) addQuickEntry(pid, "move", { activity: "Reposition", position: "Supine", assist: "", device: "", distance: "", note: "" }, at);
+  if (d.rounds.chair) addQuickEntry(pid, "move", { activity: "Up in chair", position: "Chair", assist: "", device: "", distance: "", note: "" }, at);
+  if (d.rounds.walked) addQuickEntry(pid, "move", { activity: "Ambulation", position: "Hallway", assist: "", device: "", distance: "", note: "" }, at);
+  if (d.rounds.callLight) addQuickEntry(pid, "note", { note: "Call light / rails OK" }, at);
+  if (d.rounds.skinIntact) addQuickEntry(pid, "note", { note: "Skin intact" }, at);
+  if ([d.sys, d.dia, d.pulse, d.temp, d.o2, d.pain].some(v => String(v || "").trim())) {
+    addQuickEntry(pid, "vital", {
+      sys: d.sys, dia: d.dia, pulse: d.pulse, temp: d.temp, o2: d.o2, pain: d.pain,
+      bpPos: "Sitting", tempMethod: "Oral", resp: "", o2src: "", glucose: "", weight: "", note: ""
+    }, at);
+  }
+  if (d.note) addQuickEntry(pid, "note", { note: d.note }, at);
+  const fromLabel = pillLabel(p);
+  const next = advance ? nextRoundPatient(pid) : null;
+  qeDraft = emptyQeDraft(next ? next.id : pid);
+  if (next) {
+    state.activeId = next.id;
+    scrollPillAfterRender = true;
+  }
+  save();
+  render();
+  if (next) showToast(`${tr("savedNext")} ${fromLabel} → ${pillLabel(next)}`);
+  else showToast(`${tr("savedStay")} ${fromLabel}`);
+}
+
 function renderLog() {
   const p = active();
   if (!canUse()) {
@@ -1209,12 +1590,18 @@ function renderLog() {
     document.getElementById("view-log").innerHTML = `<div class="empty">${tr("empty")}</div>`;
     return;
   }
+  if (logMode() === "quick") {
+    document.getElementById("view-log").innerHTML = quickEntryHtml(p);
+    bindQuickEntry();
+    return;
+  }
   const vit = lastOf("vital");
   const flags = vit ? vitalFlags(vit.data) : [];
   const turns = todayEntries(p.id).filter(e => e.type === "move").length;
   const meals = todayEntries(p.id).filter(e => e.type === "intake");
   const lastMeal = meals[0];
   document.getElementById("view-log").innerHTML = `
+    ${modeSwitchHtml()}
     <article class="patient-card">
       <div class="row">
         <div>
@@ -1259,6 +1646,7 @@ function renderLog() {
     <div class="section-title"><h2>${tr("latest")}</h2><span>${tr("editHint")}</span></div>
     <div class="feed" id="feed"></div>
   `;
+  bindModeSwitch();
   document.getElementById("switchBtn").onclick = openRoster;
   document.getElementById("noteBtn").onclick = () => noteForm();
   document.querySelectorAll("[data-form]").forEach(btn => {
@@ -1423,7 +1811,8 @@ function startNewShift() {
       license: state.license,
       lang: state.lang,
       hour24: state.hour24,
-      privacyInitials: state.privacyInitials
+      privacyInitials: state.privacyInitials,
+      logMode: state.logMode
     });
   }
   save();
@@ -1547,6 +1936,7 @@ function render() {
     b.innerHTML = `${ICONS[key] || ""}<span>${tr(key)}</span>`;
   });
   const view = document.querySelector("nav.tabs button.on")?.dataset.view || "log";
+  document.body.classList.toggle("quick-log", view === "log" && logMode() === "quick" && canUse());
   ["log","timeline","report","more"].forEach(v => document.getElementById("view-" + v).classList.toggle("hide", v !== view));
   renderPatientBar();
   if (view === "log") renderLog();
