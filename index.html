@@ -2152,12 +2152,12 @@ function renderReport() {
 function renderMore() {
   document.getElementById("view-more").innerHTML = `
     <div class="section-title"><h2>${tr("patients")}</h2></div>
-    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(displayName(p.name))}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
-    <button class="primary" id="add2" style="width:100%;margin:8px 0">${tr("addPatientBtn")}</button>
     <div class="roster-share-row">
       <button class="ghost" id="shareRosterMore" type="button">${tr("shareRoster")}</button>
       <button class="ghost" id="importRosterMore" type="button">${tr("importRoster")}</button>
     </div>
+    ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(displayName(p.name))}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
+    <button class="primary" id="add2" style="width:100%;margin:8px 0">${tr("addPatientBtn")}</button>
     <label class="checkline"><input id="privacyToggle" type="checkbox" ${state.privacyInitials ? "checked" : ""} /> ${tr("privacyMode")}</label>
     <button class="ghost" id="newShiftMore" style="width:100%;margin-top:8px">${tr("startNewShift")}</button>
     <div class="section-title"><h2>${tr("backup")}</h2></div>
