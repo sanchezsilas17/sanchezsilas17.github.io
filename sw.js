@@ -1,4 +1,4 @@
-const CACHE = "daily-log-v9";
+const CACHE = "daily-log-v10";
 const FILES = ["./", "index.html", "nurses.html", "privacy.html", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
