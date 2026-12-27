@@ -120,6 +120,31 @@
   .roster-card.due .rname, .roster-card.due .rmeta { color: #7a4e16; }
   .roster-card.on.due { background: var(--olive); color: #f7f1e6; box-shadow: 0 0 0 2px var(--champagne); }
   .roster-card.on.due .rroom, .roster-card.on.due .rname, .roster-card.on.due .rmeta { color: #f7f1e6; }
+  .roster-share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .roster-share-row .ghost, .roster-share-row .primary {
+    min-height: 44px; border-radius: 14px; font-weight: 750; font-size: 13px; padding: 8px 10px;
+  }
+  .roster-count {
+    background: var(--olive-dim); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px; font-weight: 700; line-height: 1.4; margin: 0 0 12px;
+  }
+  .roster-code {
+    width: 100%; min-height: 92px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; line-height: 1.45; word-break: break-all; resize: none; color: var(--ink);
+  }
+  .roster-import-list {
+    display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; max-height: 240px; overflow: auto;
+  }
+  .roster-import-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  }
+  .roster-import-item .rroom {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--champagne); font-weight: 750;
+  }
+  .roster-import-item .rname { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .roster-import-item .rstat { color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .roster-import-item.have { opacity: .72; }
   .brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--champagne); font-weight: 700; }
   h1 { font-family: var(--serif); font-size: 30px; line-height: 1; margin: 0; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
@@ -462,7 +487,23 @@ const I18N = {
     hr: "HR", spo2: "SpO2", quickNote: "Quick Note", quickNotePh: "Dictation or short note",
     saveCheck: "Save check", saveNextRoom: "Save & Next Room →",
     savedStay: "Saved", savedNext: "Saved", needQuickItem: "Tap at least one item to save this check.",
-    fluidsOnly: "Fluids"
+    fluidsOnly: "Fluids",
+    shareRoster: "Share roster", importRoster: "Import roster code",
+    shareRosterTitle: "Share roster", importRosterTitle: "Import roster",
+    shareRosterReady: "patients ready to share (names & rooms only — no shift logs)",
+    shareRosterReadyOne: "patient ready to share (names & rooms only — no shift logs)",
+    shareRosterEmpty: "Add at least one patient before sharing a roster.",
+    shareLink: "Share link", copyCode: "Copy code", copiedBang: "Copied!",
+    shareLinkCopied: "Share link copied", rosterCodeCopied: "Roster code copied",
+    shareRosterHelp: "Send this link or code to a coworker. It includes names and rooms only.",
+    pasteRoster: "Paste a DLROSTER code or a share link",
+    addPatients: "Add patients", badRoster: "That roster code or link could not be read.",
+    importRosterCount: "patients in this shared roster",
+    importRosterCountOne: "patient in this shared roster",
+    importRosterNew: "new", importRosterHave: "already on this phone",
+    importRosterNewLabel: "New", importRosterHaveLabel: "Already here",
+    addedPatients: "Added", addedPatientOne: "Added 1 patient", addedPatientsMany: "patients",
+    noNewPatients: "No new patients to add"
   },
   es: {
     charting: "Registro del turno", addPatient: "+ Paciente", log: "Registro", timeline: "Historial", report: "Reporte", more: "Más",
@@ -505,7 +546,23 @@ const I18N = {
     hr: "FC", spo2: "SpO2", quickNote: "Nota rápida", quickNotePh: "Dictado o nota corta",
     saveCheck: "Guardar revisión", saveNextRoom: "Guardar y siguiente →",
     savedStay: "Guardado", savedNext: "Guardado", needQuickItem: "Toque al menos un dato para guardar esta revisión.",
-    fluidsOnly: "Líquidos"
+    fluidsOnly: "Líquidos",
+    shareRoster: "Compartir lista", importRoster: "Importar código",
+    shareRosterTitle: "Compartir lista", importRosterTitle: "Importar lista",
+    shareRosterReady: "pacientes listos para compartir (solo nombres y cuartos — sin notas del turno)",
+    shareRosterReadyOne: "paciente listo para compartir (solo nombres y cuartos — sin notas del turno)",
+    shareRosterEmpty: "Agregue al menos un paciente antes de compartir la lista.",
+    shareLink: "Compartir enlace", copyCode: "Copiar código", copiedBang: "¡Copiado!",
+    shareLinkCopied: "Enlace copiado", rosterCodeCopied: "Código copiado",
+    shareRosterHelp: "Envíe este enlace o código a un compañero. Solo incluye nombres y cuartos.",
+    pasteRoster: "Pegue un código DLROSTER o un enlace",
+    addPatients: "Agregar pacientes", badRoster: "No se pudo leer ese código o enlace.",
+    importRosterCount: "pacientes en esta lista compartida",
+    importRosterCountOne: "paciente en esta lista compartida",
+    importRosterNew: "nuevos", importRosterHave: "ya están en este teléfono",
+    importRosterNewLabel: "Nuevo", importRosterHaveLabel: "Ya está",
+    addedPatients: "Se agregaron", addedPatientOne: "Se agregó 1 paciente", addedPatientsMany: "pacientes",
+    noNewPatients: "No hay pacientes nuevos"
   }
 };
 const ICONS = {
@@ -768,11 +825,252 @@ function bindRosterSheet() {
 function openRoster() {
   openSheet(`<h3>${tr("patients")}</h3>
     <p class="tiny" style="margin-top:-6px">${tr("roundHint")}</p>
+    <div class="roster-share-row">
+      <button class="ghost" id="shareRosterSheet" type="button">${tr("shareRoster")}</button>
+      <button class="ghost" id="importRosterSheet" type="button">${tr("importRoster")}</button>
+    </div>
     <input class="search roster-search" id="rosterSearch" type="search" placeholder="${esc(tr("searchPatients"))}" value="${esc(rosterQuery)}" />
     <div id="rosterGrid"></div>
     <button class="primary" id="newP" style="width:100%;margin-top:12px">${tr("addPatientBtn")}</button>
     <button class="ghost" id="cancel" style="width:100%;margin-top:8px">${tr("close")}</button>`);
   bindRosterSheet();
+  document.getElementById("shareRosterSheet").onclick = openShareRoster;
+  document.getElementById("importRosterSheet").onclick = () => openImportRoster();
+}
+
+const ROSTER_PREFIX = "DLROSTER-";
+function utf8ToBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function base64UrlToUtf8(b64) {
+  const raw = String(b64 || "").replace(/-/g, "+").replace(/_/g, "/");
+  const padded = raw + "===".slice((raw.length + 3) % 4);
+  const bin = atob(padded);
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function rosterRows() {
+  return patientsInRoundOrder()
+    .map((p) => [String(p.name || "").trim(), String(p.room || "").trim()])
+    .filter((row) => row[0]);
+}
+function encodeRosterCode(rows = rosterRows()) {
+  return ROSTER_PREFIX + utf8ToBase64Url(JSON.stringify(rows));
+}
+function rosterShareUrl(code = encodeRosterCode()) {
+  return `${location.origin}${location.pathname}?roster=${encodeURIComponent(code)}`;
+}
+function extractRosterPayload(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return "";
+  const fromQuery = (value) => {
+    try {
+      const url = value.includes("://") ? new URL(value) : new URL(value, location.origin);
+      const q = url.searchParams.get("roster");
+      if (q) return q.trim();
+    } catch {}
+    const m = String(value).match(/[?&]roster=([^&\s#]+)/i);
+    return m ? decodeURIComponent(m[1]).trim() : "";
+  };
+  if (/[?&]roster=/i.test(text) || /^https?:\/\//i.test(text)) {
+    const q = fromQuery(text);
+    if (q) return q;
+  }
+  return text.replace(/\s+/g, "");
+}
+function decodeRosterCode(raw) {
+  let payload = extractRosterPayload(raw);
+  if (!payload) throw new Error("empty");
+  if (payload.toUpperCase().startsWith(ROSTER_PREFIX)) payload = payload.slice(ROSTER_PREFIX.length);
+  const parsed = JSON.parse(base64UrlToUtf8(payload));
+  if (!Array.isArray(parsed)) throw new Error("shape");
+  const rows = [];
+  const seen = new Set();
+  parsed.forEach((row) => {
+    const name = Array.isArray(row) ? String(row[0] || "").trim() : String(row?.name || "").trim();
+    const room = Array.isArray(row) ? String(row[1] || "").trim() : String(row?.room || "").trim();
+    if (!name) return;
+    const key = rosterMatchKey(name, room);
+    if (seen.has(key)) return;
+    seen.add(key);
+    rows.push([name, room]);
+  });
+  if (!rows.length) throw new Error("empty-roster");
+  return rows;
+}
+function rosterMatchKey(name, room) {
+  return `${String(name || "").trim().toLowerCase()}||${String(room || "").trim().toLowerCase()}`;
+}
+function classifyRosterImport(rows) {
+  const existing = new Set(state.patients.map((p) => rosterMatchKey(p.name, p.room)));
+  return rows.map(([name, room]) => ({
+    name, room, exists: existing.has(rosterMatchKey(name, room))
+  }));
+}
+function mergeRosterRows(rows) {
+  const classified = classifyRosterImport(rows);
+  let added = 0;
+  classified.forEach((item) => {
+    if (item.exists) return;
+    state.patients.push({
+      id: uid(),
+      name: item.name,
+      room: item.room,
+      dob: "",
+      allergies: "",
+      diet: "",
+      code: "",
+      precautions: "",
+      notes: ""
+    });
+    added += 1;
+  });
+  if (added && !state.patients.find((p) => p.id === state.activeId)) {
+    state.activeId = state.patients[0]?.id || "";
+  }
+  save();
+  return added;
+}
+function addedPatientsToast(count) {
+  if (!count) return tr("noNewPatients");
+  if (count === 1) return tr("addedPatientOne");
+  if (state.lang === "es") return `${tr("addedPatients")} ${count} ${tr("addedPatientsMany")}`;
+  return `${tr("addedPatients")} ${count} ${tr("addedPatientsMany")}`;
+}
+function stripRosterParam() {
+  try {
+    const url = new URL(location.href);
+    if (!url.searchParams.has("roster")) return;
+    url.searchParams.delete("roster");
+    const search = url.searchParams.toString();
+    history.replaceState(null, "", url.pathname + (search ? `?${search}` : "") + url.hash);
+  } catch {}
+}
+async function copyPlain(text) {
+  await navigator.clipboard.writeText(text);
+}
+function shareCountLabel(count) {
+  return `${count} ${count === 1 ? tr("shareRosterReadyOne") : tr("shareRosterReady")}`;
+}
+function openShareRoster() {
+  const rows = rosterRows();
+  if (!rows.length) {
+    showToast(tr("shareRosterEmpty"));
+    return;
+  }
+  const code = encodeRosterCode(rows);
+  const link = rosterShareUrl(code);
+  openSheet(`<h3>${tr("shareRosterTitle")}</h3>
+    <div class="roster-count" id="shareRosterCount">${esc(shareCountLabel(rows.length))}</div>
+    <p class="tiny" style="margin-top:0">${tr("shareRosterHelp")}</p>
+    <label for="shareRosterCode">${tr("copyCode")}</label>
+    <textarea class="roster-code" id="shareRosterCode" readonly>${esc(code)}</textarea>
+    <div class="actions">
+      <button class="primary" id="shareRosterLink" type="button">${tr("shareLink")}</button>
+    </div>
+    <button class="ghost" id="copyRosterCode" type="button" style="width:100%;margin-top:8px">${tr("copyCode")}</button>
+    <button class="ghost" id="cancel" type="button" style="width:100%;margin-top:8px">${tr("close")}</button>`);
+  document.getElementById("cancel").onclick = closeSheet;
+  document.getElementById("copyRosterCode").onclick = async () => {
+    const btn = document.getElementById("copyRosterCode");
+    try {
+      await copyPlain(code);
+      btn.textContent = tr("copiedBang");
+      showToast(tr("rosterCodeCopied"));
+    } catch {
+      const area = document.getElementById("shareRosterCode");
+      area.focus();
+      area.select();
+    }
+  };
+  document.getElementById("shareRosterLink").onclick = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Daily Log roster", text: shareCountLabel(rows.length), url: link });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    try {
+      await copyPlain(link);
+      showToast(tr("shareLinkCopied"));
+    } catch {
+      prompt(tr("shareLink"), link);
+    }
+  };
+}
+function importPreviewHtml(classified) {
+  const total = classified.length;
+  const fresh = classified.filter((p) => !p.exists).length;
+  const have = total - fresh;
+  const countLabel = `${total} ${total === 1 ? tr("importRosterCountOne") : tr("importRosterCount")}`;
+  return `<div class="roster-count" id="importRosterCount">${esc(countLabel)}. ${fresh} ${tr("importRosterNew")}, ${have} ${tr("importRosterHave")}.</div>
+    <div class="roster-import-list">${classified.map((p) => `
+      <div class="roster-import-item${p.exists ? " have" : ""}">
+        <div>
+          <div class="rroom">${esc(p.room || tr("noRoom"))}</div>
+          <div class="rname">${esc(p.name)}</div>
+        </div>
+        <div class="rstat">${p.exists ? tr("importRosterHaveLabel") : tr("importRosterNewLabel")}</div>
+      </div>`).join("")}</div>`;
+}
+function finishRosterImport(rows) {
+  const added = mergeRosterRows(rows);
+  closeSheet();
+  render();
+  showToast(addedPatientsToast(added));
+}
+function openImportConfirm(rows, opts = {}) {
+  const classified = classifyRosterImport(rows);
+  openSheet(`<h3>${tr("importRosterTitle")}</h3>
+    ${importPreviewHtml(classified)}
+    <div class="actions">
+      <button class="primary" id="confirmAddRoster" type="button">${tr("addPatients")}</button>
+    </div>
+    <button class="ghost" id="cancel" type="button" style="width:100%;margin-top:8px">${tr("cancel")}</button>`);
+  document.getElementById("cancel").onclick = () => {
+    if (opts.strip) stripRosterParam();
+    closeSheet();
+  };
+  document.getElementById("confirmAddRoster").onclick = () => {
+    finishRosterImport(rows);
+    if (opts.strip) stripRosterParam();
+  };
+}
+function openImportRoster(prefill = "") {
+  openSheet(`<h3>${tr("importRosterTitle")}</h3>
+    <label for="importRosterInput">${tr("pasteRoster")}</label>
+    <textarea class="roster-code" id="importRosterInput" placeholder="DLROSTER-…">${esc(prefill)}</textarea>
+    <div class="actions">
+      <button class="primary" id="addRosterBtn" type="button">${tr("addPatients")}</button>
+    </div>
+    <button class="ghost" id="cancel" type="button" style="width:100%;margin-top:8px">${tr("cancel")}</button>`);
+  document.getElementById("cancel").onclick = closeSheet;
+  document.getElementById("addRosterBtn").onclick = () => {
+    try {
+      const rows = decodeRosterCode(document.getElementById("importRosterInput").value);
+      openImportConfirm(rows);
+    } catch {
+      showToast(tr("badRoster"));
+    }
+  };
+}
+function maybePromptSharedRoster() {
+  let raw = "";
+  try { raw = new URLSearchParams(location.search).get("roster") || ""; } catch { raw = ""; }
+  if (!raw) return;
+  try {
+    const rows = decodeRosterCode(raw);
+    stripRosterParam();
+    openImportConfirm(rows, { strip: true });
+  } catch {
+    stripRosterParam();
+    showToast(tr("badRoster"));
+  }
 }
 
 function fmtTime(iso) {
@@ -1856,6 +2154,10 @@ function renderMore() {
     <div class="section-title"><h2>${tr("patients")}</h2></div>
     ${state.patients.map(p => `<button class="list-btn" data-edit="${p.id}"><b>${esc(displayName(p.name))}</b><div class="sub">${esc(p.room || tr("noRoom"))} · ${tr("tapEdit")}</div></button>`).join("")}
     <button class="primary" id="add2" style="width:100%;margin:8px 0">${tr("addPatientBtn")}</button>
+    <div class="roster-share-row">
+      <button class="ghost" id="shareRosterMore" type="button">${tr("shareRoster")}</button>
+      <button class="ghost" id="importRosterMore" type="button">${tr("importRoster")}</button>
+    </div>
     <label class="checkline"><input id="privacyToggle" type="checkbox" ${state.privacyInitials ? "checked" : ""} /> ${tr("privacyMode")}</label>
     <button class="ghost" id="newShiftMore" style="width:100%;margin-top:8px">${tr("startNewShift")}</button>
     <div class="section-title"><h2>${tr("backup")}</h2></div>
@@ -1873,6 +2175,8 @@ function renderMore() {
     <a class="ghost" href="privacy.html" style="display:block;text-align:center;text-decoration:none;line-height:44px;margin-top:8px">${tr("privacy")}</a>
     <p class="tiny">Saved only in this browser on this phone. This is a shift aid, not the facility chart, MAR, or a medical device. Do not use it for real patients on a shared phone. Report changes to the nurse.</p>`;
   document.getElementById("add2").onclick = () => patientForm();
+  document.getElementById("shareRosterMore").onclick = openShareRoster;
+  document.getElementById("importRosterMore").onclick = () => openImportRoster();
   document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => patientForm(state.patients.find(p => p.id === b.dataset.edit)));
   document.getElementById("h24").onchange = (e) => { state.hour24 = e.target.checked; save(); render(); };
   document.getElementById("privacyToggle").onchange = (e) => { state.privacyInitials = e.target.checked; save(); render(); };
@@ -1958,6 +2262,7 @@ document.getElementById("nextPatient").onclick = () => stepPatient(1);
 document.getElementById("allPatientsBtn").onclick = openRoster;
 document.getElementById("langBtn").onclick = () => { state.lang = state.lang === "es" ? "en" : "es"; save(); render(); };
 render();
+maybePromptSharedRoster();
 setInterval(() => {
   document.getElementById("clock").textContent = new Date().toLocaleString([], { weekday:"short", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", hour12: !state.hour24 });
   renderPatientBar();
